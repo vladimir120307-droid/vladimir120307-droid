@@ -27,9 +27,9 @@
 
 <!-- COUNTERS:START -->
 <p align="center">
-  <img src="https://img.shields.io/badge/%F0%9F%93%A6%20Projects%20on%20GitHub-61-7c3aed?style=for-the-badge&labelColor=0d1117" alt="📦 Projects on GitHub: 61" />
-  <img src="https://img.shields.io/badge/%F0%9F%92%BE%20Code%20on%20GitHub-990.1k%2B%20lines-1a1b4b?style=for-the-badge&labelColor=0d1117" alt="💾 Code on GitHub: 990.1k+ lines" />
-  <img src="https://img.shields.io/badge/%F0%9F%97%A3%EF%B8%8F%20Languages-24-4c1d95?style=for-the-badge&labelColor=0d1117" alt="🗣️ Languages: 24" />
+  <img src="https://img.shields.io/badge/%F0%9F%93%A6%20Projects%20on%20GitHub-62-7c3aed?style=for-the-badge&labelColor=0d1117" alt="📦 Projects on GitHub: 62" />
+  <img src="https://img.shields.io/badge/%F0%9F%92%BE%20Code%20on%20GitHub-992.5k%2B%20lines-1a1b4b?style=for-the-badge&labelColor=0d1117" alt="💾 Code on GitHub: 992.5k+ lines" />
+  <img src="https://img.shields.io/badge/%F0%9F%97%A3%EF%B8%8F%20Languages-25-4c1d95?style=for-the-badge&labelColor=0d1117" alt="🗣️ Languages: 25" />
   <img src="https://img.shields.io/badge/%F0%9F%A5%87%20Top%20Lang-Python-a855f7?style=for-the-badge&labelColor=0d1117" alt="🥇 Top Lang: Python" />
 </p>
 <p align="center"><sub>Counted across <b>all</b> my non-fork repos on GitHub — public + private — via the <code>/languages</code> API.</sub></p>
@@ -185,16 +185,16 @@
 ### 📡 Live cross-repo telemetry
 
 <p>
-  <img src="https://img.shields.io/badge/%F0%9F%91%81%EF%B8%8F%20Views%20All--time-22.9k-7c3aed?style=for-the-badge&labelColor=0d1117" alt="👁️ Views All-time: 22.9k" />
-  <img src="https://img.shields.io/badge/%F0%9F%A7%AC%20Unique%20Visitors-10.5k-a855f7?style=for-the-badge&labelColor=0d1117" alt="🧬 Unique Visitors: 10.5k" />
-  <img src="https://img.shields.io/badge/%F0%9F%93%A5%20Clones%20All--time-12.7k-3b82f6?style=for-the-badge&labelColor=0d1117" alt="📥 Clones All-time: 12.7k" />
+  <img src="https://img.shields.io/badge/%F0%9F%91%81%EF%B8%8F%20Views%20All--time-23.2k-7c3aed?style=for-the-badge&labelColor=0d1117" alt="👁️ Views All-time: 23.2k" />
+  <img src="https://img.shields.io/badge/%F0%9F%A7%AC%20Unique%20Visitors-10.6k-a855f7?style=for-the-badge&labelColor=0d1117" alt="🧬 Unique Visitors: 10.6k" />
+  <img src="https://img.shields.io/badge/%F0%9F%93%A5%20Clones%20All--time-12.8k-3b82f6?style=for-the-badge&labelColor=0d1117" alt="📥 Clones All-time: 12.8k" />
   <img src="https://img.shields.io/badge/%F0%9F%91%A4%20Unique%20Cloners-5.3k-0ea5e9?style=for-the-badge&labelColor=0d1117" alt="👤 Unique Cloners: 5.3k" />
 </p>
 <p>
-  <img src="https://img.shields.io/badge/%F0%9F%9A%80%20Release%20Downloads-7.1k-10b981?style=for-the-badge&labelColor=0d1117" alt="🚀 Release Downloads: 7.1k" />
+  <img src="https://img.shields.io/badge/%F0%9F%9A%80%20Release%20Downloads-7.2k-10b981?style=for-the-badge&labelColor=0d1117" alt="🚀 Release Downloads: 7.2k" />
   <img src="https://img.shields.io/badge/%E2%AD%90%20Total%20Stars-81-f59e0b?style=for-the-badge&labelColor=0d1117" alt="⭐ Total Stars: 81" />
   <img src="https://img.shields.io/badge/%F0%9F%8D%B4%20Total%20Forks-7-ef4444?style=for-the-badge&labelColor=0d1117" alt="🍴 Total Forks: 7" />
-  <img src="https://img.shields.io/badge/%F0%9F%93%A6%20Public%20Repos-27-8b5cf6?style=for-the-badge&labelColor=0d1117" alt="📦 Public Repos: 27" />
+  <img src="https://img.shields.io/badge/%F0%9F%93%A6%20Public%20Repos-28-8b5cf6?style=for-the-badge&labelColor=0d1117" alt="📦 Public Repos: 28" />
 </p>
 
 <table>
@@ -205,8 +205,8 @@
 <th align='center'>📥 Clones</th>
 <th align='center'>👤 Unique</th>
 </tr>
-<tr><td align='center'><b>Last 14 days</b></td><td align='center'>3,148</td><td align='center'>1,568</td><td align='center'>952</td><td align='center'>584</td></tr>
-<tr><td align='center'><b>All-time*</b></td><td align='center'>22,915</td><td align='center'>10,462</td><td align='center'>12,697</td><td align='center'>5,264</td></tr>
+<tr><td align='center'><b>Last 14 days</b></td><td align='center'>3,110</td><td align='center'>1,566</td><td align='center'>969</td><td align='center'>597</td></tr>
+<tr><td align='center'><b>All-time*</b></td><td align='center'>23,168</td><td align='center'>10,586</td><td align='center'>12,781</td><td align='center'>5,322</td></tr>
 </table>
 
 <details>
@@ -214,15 +214,15 @@
 
 | # | Repository | Views | Unique |
 |---|---|---:|---:|
-| 1 | [`vladimir120307-droid/yandex-music-downloader`](https://github.com/vladimir120307-droid/yandex-music-downloader) | 3,050 | 1,514 |
+| 1 | [`vladimir120307-droid/yandex-music-downloader`](https://github.com/vladimir120307-droid/yandex-music-downloader) | 3,009 | 1,509 |
 | 2 | [`vladimir120307-droid/joker`](https://github.com/vladimir120307-droid/joker) | 46 | 9 |
-| 3 | [`vladimir120307-droid/mneme`](https://github.com/vladimir120307-droid/mneme) | 16 | 15 |
+| 3 | [`vladimir120307-droid/mneme`](https://github.com/vladimir120307-droid/mneme) | 20 | 19 |
 | 4 | [`vladimir120307-droid/tradingview-webhook-bot`](https://github.com/vladimir120307-droid/tradingview-webhook-bot) | 6 | 3 |
-| 5 | [`vladimir120307-droid/mimic`](https://github.com/vladimir120307-droid/mimic) | 5 | 5 |
+| 5 | [`vladimir120307-droid/wavesight`](https://github.com/vladimir120307-droid/wavesight) | 5 | 5 |
 
 </details>
 
-<sub>* All-time counters start from the day this tracker first ran. GitHub Traffic API only exposes a rolling 14-day window — earlier numbers are accumulated locally in <code>data/traffic_history.json</code>.<br>⏱️ Last updated: <b>2026-11-28 12:48 UTC</b> · refreshed daily via GitHub Actions</sub>
+<sub>* All-time counters start from the day this tracker first ran. GitHub Traffic API only exposes a rolling 14-day window — earlier numbers are accumulated locally in <code>data/traffic_history.json</code>.<br>⏱️ Last updated: <b>2026-11-29 13:05 UTC</b> · refreshed daily via GitHub Actions</sub>
 
 </div>
 
