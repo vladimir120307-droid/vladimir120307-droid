@@ -185,13 +185,13 @@
 ### 📡 Live cross-repo telemetry
 
 <p>
-  <img src="https://img.shields.io/badge/%F0%9F%91%81%EF%B8%8F%20Views%20All--time-23.6k-7c3aed?style=for-the-badge&labelColor=0d1117" alt="👁️ Views All-time: 23.6k" />
-  <img src="https://img.shields.io/badge/%F0%9F%A7%AC%20Unique%20Visitors-10.8k-a855f7?style=for-the-badge&labelColor=0d1117" alt="🧬 Unique Visitors: 10.8k" />
-  <img src="https://img.shields.io/badge/%F0%9F%93%A5%20Clones%20All--time-12.9k-3b82f6?style=for-the-badge&labelColor=0d1117" alt="📥 Clones All-time: 12.9k" />
-  <img src="https://img.shields.io/badge/%F0%9F%91%A4%20Unique%20Cloners-5.4k-0ea5e9?style=for-the-badge&labelColor=0d1117" alt="👤 Unique Cloners: 5.4k" />
+  <img src="https://img.shields.io/badge/%F0%9F%91%81%EF%B8%8F%20Views%20All--time-23.8k-7c3aed?style=for-the-badge&labelColor=0d1117" alt="👁️ Views All-time: 23.8k" />
+  <img src="https://img.shields.io/badge/%F0%9F%A7%AC%20Unique%20Visitors-10.9k-a855f7?style=for-the-badge&labelColor=0d1117" alt="🧬 Unique Visitors: 10.9k" />
+  <img src="https://img.shields.io/badge/%F0%9F%93%A5%20Clones%20All--time-13.0k-3b82f6?style=for-the-badge&labelColor=0d1117" alt="📥 Clones All-time: 13.0k" />
+  <img src="https://img.shields.io/badge/%F0%9F%91%A4%20Unique%20Cloners-5.5k-0ea5e9?style=for-the-badge&labelColor=0d1117" alt="👤 Unique Cloners: 5.5k" />
 </p>
 <p>
-  <img src="https://img.shields.io/badge/%F0%9F%9A%80%20Release%20Downloads-7.3k-10b981?style=for-the-badge&labelColor=0d1117" alt="🚀 Release Downloads: 7.3k" />
+  <img src="https://img.shields.io/badge/%F0%9F%9A%80%20Release%20Downloads-7.4k-10b981?style=for-the-badge&labelColor=0d1117" alt="🚀 Release Downloads: 7.4k" />
   <img src="https://img.shields.io/badge/%E2%AD%90%20Total%20Stars-84-f59e0b?style=for-the-badge&labelColor=0d1117" alt="⭐ Total Stars: 84" />
   <img src="https://img.shields.io/badge/%F0%9F%8D%B4%20Total%20Forks-7-ef4444?style=for-the-badge&labelColor=0d1117" alt="🍴 Total Forks: 7" />
   <img src="https://img.shields.io/badge/%F0%9F%93%A6%20Public%20Repos-29-8b5cf6?style=for-the-badge&labelColor=0d1117" alt="📦 Public Repos: 29" />
@@ -205,8 +205,8 @@
 <th align='center'>📥 Clones</th>
 <th align='center'>👤 Unique</th>
 </tr>
-<tr><td align='center'><b>Last 14 days</b></td><td align='center'>2,973</td><td align='center'>1,523</td><td align='center'>1,032</td><td align='center'>645</td></tr>
-<tr><td align='center'><b>All-time*</b></td><td align='center'>23,580</td><td align='center'>10,796</td><td align='center'>12,948</td><td align='center'>5,434</td></tr>
+<tr><td align='center'><b>Last 14 days</b></td><td align='center'>2,783</td><td align='center'>1,401</td><td align='center'>977</td><td align='center'>613</td></tr>
+<tr><td align='center'><b>All-time*</b></td><td align='center'>23,796</td><td align='center'>10,900</td><td align='center'>12,985</td><td align='center'>5,464</td></tr>
 </table>
 
 <details>
@@ -214,15 +214,15 @@
 
 | # | Repository | Views | Unique |
 |---|---|---:|---:|
-| 1 | [`vladimir120307-droid/yandex-music-downloader`](https://github.com/vladimir120307-droid/yandex-music-downloader) | 2,869 | 1,463 |
-| 2 | [`vladimir120307-droid/joker`](https://github.com/vladimir120307-droid/joker) | 49 | 10 |
+| 1 | [`vladimir120307-droid/yandex-music-downloader`](https://github.com/vladimir120307-droid/yandex-music-downloader) | 2,880 | 1,458 |
+| 2 | [`vladimir120307-droid/joker`](https://github.com/vladimir120307-droid/joker) | 62 | 13 |
 | 3 | [`vladimir120307-droid/mneme`](https://github.com/vladimir120307-droid/mneme) | 21 | 20 |
-| 4 | [`vladimir120307-droid/wavesight`](https://github.com/vladimir120307-droid/wavesight) | 7 | 7 |
+| 4 | [`vladimir120307-droid/vladimir120307-droid`](https://github.com/vladimir120307-droid/vladimir120307-droid) | 14 | 5 |
 | 5 | [`vladimir120307-droid/tradingview-webhook-bot`](https://github.com/vladimir120307-droid/tradingview-webhook-bot) | 6 | 3 |
 
 </details>
 
-<sub>* All-time counters start from the day this tracker first ran. GitHub Traffic API only exposes a rolling 14-day window — earlier numbers are accumulated locally in <code>data/traffic_history.json</code>.<br>⏱️ Last updated: <b>2026-12-01 22:22 UTC</b> · refreshed daily via GitHub Actions</sub>
+<sub>* All-time counters start from the day this tracker first ran. GitHub Traffic API only exposes a rolling 14-day window — earlier numbers are accumulated locally in <code>data/traffic_history.json</code>.<br>⏱️ Last updated: <b>2026-12-03 03:33 UTC</b> · refreshed daily via GitHub Actions</sub>
 
 </div>
 
