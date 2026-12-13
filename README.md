@@ -27,9 +27,9 @@
 
 <!-- COUNTERS:START -->
 <p align="center">
-  <img src="https://img.shields.io/badge/%F0%9F%93%A6%20Projects%20on%20GitHub-65-7c3aed?style=for-the-badge&labelColor=0d1117" alt="📦 Projects on GitHub: 65" />
-  <img src="https://img.shields.io/badge/%F0%9F%92%BE%20Code%20on%20GitHub-1.0M%2B%20lines-1a1b4b?style=for-the-badge&labelColor=0d1117" alt="💾 Code on GitHub: 1.0M+ lines" />
-  <img src="https://img.shields.io/badge/%F0%9F%97%A3%EF%B8%8F%20Languages-25-4c1d95?style=for-the-badge&labelColor=0d1117" alt="🗣️ Languages: 25" />
+  <img src="https://img.shields.io/badge/%F0%9F%93%A6%20Projects%20on%20GitHub-66-7c3aed?style=for-the-badge&labelColor=0d1117" alt="📦 Projects on GitHub: 66" />
+  <img src="https://img.shields.io/badge/%F0%9F%92%BE%20Code%20on%20GitHub-1.1M%2B%20lines-1a1b4b?style=for-the-badge&labelColor=0d1117" alt="💾 Code on GitHub: 1.1M+ lines" />
+  <img src="https://img.shields.io/badge/%F0%9F%97%A3%EF%B8%8F%20Languages-26-4c1d95?style=for-the-badge&labelColor=0d1117" alt="🗣️ Languages: 26" />
   <img src="https://img.shields.io/badge/%F0%9F%A5%87%20Top%20Lang-Python-a855f7?style=for-the-badge&labelColor=0d1117" alt="🥇 Top Lang: Python" />
 </p>
 <p align="center"><sub>Counted across <b>all</b> my non-fork repos on GitHub — public + private — via the <code>/languages</code> API.</sub></p>
@@ -192,8 +192,8 @@
 </p>
 <p>
   <img src="https://img.shields.io/badge/%F0%9F%9A%80%20Release%20Downloads-8.1k-10b981?style=for-the-badge&labelColor=0d1117" alt="🚀 Release Downloads: 8.1k" />
-  <img src="https://img.shields.io/badge/%E2%AD%90%20Total%20Stars-86-f59e0b?style=for-the-badge&labelColor=0d1117" alt="⭐ Total Stars: 86" />
-  <img src="https://img.shields.io/badge/%F0%9F%8D%B4%20Total%20Forks-7-ef4444?style=for-the-badge&labelColor=0d1117" alt="🍴 Total Forks: 7" />
+  <img src="https://img.shields.io/badge/%E2%AD%90%20Total%20Stars-87-f59e0b?style=for-the-badge&labelColor=0d1117" alt="⭐ Total Stars: 87" />
+  <img src="https://img.shields.io/badge/%F0%9F%8D%B4%20Total%20Forks-8-ef4444?style=for-the-badge&labelColor=0d1117" alt="🍴 Total Forks: 8" />
   <img src="https://img.shields.io/badge/%F0%9F%93%A6%20Public%20Repos-30-8b5cf6?style=for-the-badge&labelColor=0d1117" alt="📦 Public Repos: 30" />
 </p>
 
@@ -205,7 +205,7 @@
 <th align='center'>📥 Clones</th>
 <th align='center'>👤 Unique</th>
 </tr>
-<tr><td align='center'><b>Last 14 days</b></td><td align='center'>2,847</td><td align='center'>1,466</td><td align='center'>973</td><td align='center'>664</td></tr>
+<tr><td align='center'><b>Last 14 days</b></td><td align='center'>2,594</td><td align='center'>1,342</td><td align='center'>889</td><td align='center'>606</td></tr>
 <tr><td align='center'><b>All-time*</b></td><td align='center'>25,762</td><td align='center'>11,928</td><td align='center'>13,670</td><td align='center'>5,928</td></tr>
 </table>
 
@@ -222,7 +222,7 @@
 
 </details>
 
-<sub>* All-time counters start from the day this tracker first ran. GitHub Traffic API only exposes a rolling 14-day window — earlier numbers are accumulated locally in <code>data/traffic_history.json</code>.<br>⏱️ Last updated: <b>2026-12-12 19:23 UTC</b> · refreshed daily via GitHub Actions</sub>
+<sub>* All-time counters start from the day this tracker first ran. GitHub Traffic API only exposes a rolling 14-day window — earlier numbers are accumulated locally in <code>data/traffic_history.json</code>.<br>⏱️ Last updated: <b>2026-12-13 18:55 UTC</b> · refreshed daily via GitHub Actions</sub>
 
 </div>
 
