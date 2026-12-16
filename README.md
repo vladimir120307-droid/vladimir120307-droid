@@ -191,7 +191,7 @@
   <img src="https://img.shields.io/badge/%F0%9F%91%A4%20Unique%20Cloners-6.0k-0ea5e9?style=for-the-badge&labelColor=0d1117" alt="👤 Unique Cloners: 6.0k" />
 </p>
 <p>
-  <img src="https://img.shields.io/badge/%F0%9F%9A%80%20Release%20Downloads-8.2k-10b981?style=for-the-badge&labelColor=0d1117" alt="🚀 Release Downloads: 8.2k" />
+  <img src="https://img.shields.io/badge/%F0%9F%9A%80%20Release%20Downloads-8.3k-10b981?style=for-the-badge&labelColor=0d1117" alt="🚀 Release Downloads: 8.3k" />
   <img src="https://img.shields.io/badge/%E2%AD%90%20Total%20Stars-87-f59e0b?style=for-the-badge&labelColor=0d1117" alt="⭐ Total Stars: 87" />
   <img src="https://img.shields.io/badge/%F0%9F%8D%B4%20Total%20Forks-8-ef4444?style=for-the-badge&labelColor=0d1117" alt="🍴 Total Forks: 8" />
   <img src="https://img.shields.io/badge/%F0%9F%93%A6%20Public%20Repos-30-8b5cf6?style=for-the-badge&labelColor=0d1117" alt="📦 Public Repos: 30" />
@@ -205,7 +205,7 @@
 <th align='center'>📥 Clones</th>
 <th align='center'>👤 Unique</th>
 </tr>
-<tr><td align='center'><b>Last 14 days</b></td><td align='center'>2,836</td><td align='center'>1,445</td><td align='center'>885</td><td align='center'>612</td></tr>
+<tr><td align='center'><b>Last 14 days</b></td><td align='center'>2,473</td><td align='center'>1,257</td><td align='center'>767</td><td align='center'>527</td></tr>
 <tr><td align='center'><b>All-time*</b></td><td align='center'>26,269</td><td align='center'>12,157</td><td align='center'>13,755</td><td align='center'>5,994</td></tr>
 </table>
 
@@ -222,7 +222,7 @@
 
 </details>
 
-<sub>* All-time counters start from the day this tracker first ran. GitHub Traffic API only exposes a rolling 14-day window — earlier numbers are accumulated locally in <code>data/traffic_history.json</code>.<br>⏱️ Last updated: <b>2026-12-14 20:34 UTC</b> · refreshed daily via GitHub Actions</sub>
+<sub>* All-time counters start from the day this tracker first ran. GitHub Traffic API only exposes a rolling 14-day window — earlier numbers are accumulated locally in <code>data/traffic_history.json</code>.<br>⏱️ Last updated: <b>2026-12-16 00:07 UTC</b> · refreshed daily via GitHub Actions</sub>
 
 </div>
 
