@@ -185,14 +185,14 @@
 ### 📡 Live cross-repo telemetry
 
 <p>
-  <img src="https://img.shields.io/badge/%F0%9F%91%81%EF%B8%8F%20Views%20All--time-28.0k-7c3aed?style=for-the-badge&labelColor=0d1117" alt="👁️ Views All-time: 28.0k" />
-  <img src="https://img.shields.io/badge/%F0%9F%A7%AC%20Unique%20Visitors-13.0k-a855f7?style=for-the-badge&labelColor=0d1117" alt="🧬 Unique Visitors: 13.0k" />
-  <img src="https://img.shields.io/badge/%F0%9F%93%A5%20Clones%20All--time-14.1k-3b82f6?style=for-the-badge&labelColor=0d1117" alt="📥 Clones All-time: 14.1k" />
+  <img src="https://img.shields.io/badge/%F0%9F%91%81%EF%B8%8F%20Views%20All--time-28.4k-7c3aed?style=for-the-badge&labelColor=0d1117" alt="👁️ Views All-time: 28.4k" />
+  <img src="https://img.shields.io/badge/%F0%9F%A7%AC%20Unique%20Visitors-13.2k-a855f7?style=for-the-badge&labelColor=0d1117" alt="🧬 Unique Visitors: 13.2k" />
+  <img src="https://img.shields.io/badge/%F0%9F%93%A5%20Clones%20All--time-14.2k-3b82f6?style=for-the-badge&labelColor=0d1117" alt="📥 Clones All-time: 14.2k" />
   <img src="https://img.shields.io/badge/%F0%9F%91%A4%20Unique%20Cloners-6.3k-0ea5e9?style=for-the-badge&labelColor=0d1117" alt="👤 Unique Cloners: 6.3k" />
 </p>
 <p>
-  <img src="https://img.shields.io/badge/%F0%9F%9A%80%20Release%20Downloads-8.7k-10b981?style=for-the-badge&labelColor=0d1117" alt="🚀 Release Downloads: 8.7k" />
-  <img src="https://img.shields.io/badge/%E2%AD%90%20Total%20Stars-93-f59e0b?style=for-the-badge&labelColor=0d1117" alt="⭐ Total Stars: 93" />
+  <img src="https://img.shields.io/badge/%F0%9F%9A%80%20Release%20Downloads-8.8k-10b981?style=for-the-badge&labelColor=0d1117" alt="🚀 Release Downloads: 8.8k" />
+  <img src="https://img.shields.io/badge/%E2%AD%90%20Total%20Stars-94-f59e0b?style=for-the-badge&labelColor=0d1117" alt="⭐ Total Stars: 94" />
   <img src="https://img.shields.io/badge/%F0%9F%8D%B4%20Total%20Forks-8-ef4444?style=for-the-badge&labelColor=0d1117" alt="🍴 Total Forks: 8" />
   <img src="https://img.shields.io/badge/%F0%9F%93%A6%20Public%20Repos-30-8b5cf6?style=for-the-badge&labelColor=0d1117" alt="📦 Public Repos: 30" />
 </p>
@@ -205,8 +205,8 @@
 <th align='center'>📥 Clones</th>
 <th align='center'>👤 Unique</th>
 </tr>
-<tr><td align='center'><b>Last 14 days</b></td><td align='center'>3,077</td><td align='center'>1,519</td><td align='center'>823</td><td align='center'>563</td></tr>
-<tr><td align='center'><b>All-time*</b></td><td align='center'>28,021</td><td align='center'>12,995</td><td align='center'>14,136</td><td align='center'>6,266</td></tr>
+<tr><td align='center'><b>Last 14 days</b></td><td align='center'>3,282</td><td align='center'>1,608</td><td align='center'>805</td><td align='center'>546</td></tr>
+<tr><td align='center'><b>All-time*</b></td><td align='center'>28,353</td><td align='center'>13,161</td><td align='center'>14,200</td><td align='center'>6,317</td></tr>
 </table>
 
 <details>
@@ -214,15 +214,15 @@
 
 | # | Repository | Views | Unique |
 |---|---|---:|---:|
-| 1 | [`vladimir120307-droid/yandex-music-downloader`](https://github.com/vladimir120307-droid/yandex-music-downloader) | 2,861 | 1,432 |
-| 2 | [`vladimir120307-droid/epson-l3250-reset`](https://github.com/vladimir120307-droid/epson-l3250-reset) | 75 | 37 |
-| 3 | [`vladimir120307-droid/joker`](https://github.com/vladimir120307-droid/joker) | 61 | 18 |
-| 4 | [`vladimir120307-droid/glaz-dyavola`](https://github.com/vladimir120307-droid/glaz-dyavola) | 20 | 3 |
-| 5 | [`vladimir120307-droid/vladimir120307-droid`](https://github.com/vladimir120307-droid/vladimir120307-droid) | 17 | 4 |
+| 1 | [`vladimir120307-droid/yandex-music-downloader`](https://github.com/vladimir120307-droid/yandex-music-downloader) | 3,056 | 1,513 |
+| 2 | [`vladimir120307-droid/epson-l3250-reset`](https://github.com/vladimir120307-droid/epson-l3250-reset) | 82 | 41 |
+| 3 | [`vladimir120307-droid/joker`](https://github.com/vladimir120307-droid/joker) | 58 | 17 |
+| 4 | [`vladimir120307-droid/mimic`](https://github.com/vladimir120307-droid/mimic) | 21 | 17 |
+| 5 | [`vladimir120307-droid/glaz-dyavola`](https://github.com/vladimir120307-droid/glaz-dyavola) | 20 | 3 |
 
 </details>
 
-<sub>* All-time counters start from the day this tracker first ran. GitHub Traffic API only exposes a rolling 14-day window — earlier numbers are accumulated locally in <code>data/traffic_history.json</code>.<br>⏱️ Last updated: <b>2026-12-21 11:38 UTC</b> · refreshed daily via GitHub Actions</sub>
+<sub>* All-time counters start from the day this tracker first ran. GitHub Traffic API only exposes a rolling 14-day window — earlier numbers are accumulated locally in <code>data/traffic_history.json</code>.<br>⏱️ Last updated: <b>2026-12-22 11:11 UTC</b> · refreshed daily via GitHub Actions</sub>
 
 </div>
 
