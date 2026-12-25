@@ -22,7 +22,7 @@
 </p>
 
 <p align="center">
-  <b><a href="#about">About</a> · <a href="#demos">Live demos</a> · <a href="#skills">Skills</a> · <a href="#stack">Tech stack</a> · <a href="#projects">Projects</a> · <a href="#activity">Activity</a></b>
+  <b><a href="#user-content-about">About</a> · <a href="#user-content-demos">Live demos</a> · <a href="#user-content-skills">Skills</a> · <a href="#user-content-stack">Tech stack</a> · <a href="#user-content-projects">Projects</a> · <a href="#user-content-activity">Activity</a></b>
 </p>
 
 <picture>
