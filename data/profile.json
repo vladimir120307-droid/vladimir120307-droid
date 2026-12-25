@@ -1,27 +1,27 @@
 {
- "updated": "2026-12-25 13:28",
- "public": 36,
- "lines": 1097462,
+ "updated": "2026-12-25 15:18",
+ "public": 41,
+ "lines": 1123210,
  "languages": [
   [
    "Python",
-   23598696
+   23896866
   ],
   [
    "JavaScript",
-   2534395
-  ],
-  [
-   "C",
-   2253772
+   2569698
   ],
   [
    "TypeScript",
-   2205648
+   2501089
+  ],
+  [
+   "C",
+   2315178
   ],
   [
    "C++",
-   1663879
+   1753309
   ],
   [
    "Dart",
@@ -29,11 +29,11 @@
   ],
   [
    "Shell",
-   1113574
+   1114341
   ],
   [
    "HTML",
-   719507
+   738552
   ],
   [
    "Rust",
@@ -57,31 +57,31 @@
   ],
   [
    "CSS",
-   73272
+   100467
   ],
   [
    "MQL5",
    66628
   ],
   [
-   "PowerShell",
-   58101
+   "CMake",
+   60871
   ],
   [
-   "CMake",
-   55590
+   "PowerShell",
+   58101
   ],
   [
    "Batchfile",
    40265
   ],
   [
-   "Objective-C",
-   18397
+   "PLpgSQL",
+   18490
   ],
   [
-   "PLpgSQL",
-   9611
+   "Objective-C",
+   18397
   ],
   [
    "Objective-C++",
@@ -104,13 +104,17 @@
    1005
   ],
   [
+   "Linker Script",
+   951
+  ],
+  [
    "VBScript",
    317
   ]
  ],
  "stars": 98,
  "forks": 8,
- "downloads": 9276,
+ "downloads": 9285,
  "views": 29601,
  "visitors": 13784,
  "clones": 14443,
@@ -127,16 +131,16 @@
   12,
   53,
   43,
-  60,
-  46,
-  46,
+  64,
+  58,
+  52,
   58,
   61,
   64,
-  52,
-  40,
+  54,
+  49,
   53,
-  78,
+  80,
   88,
   65,
   88
@@ -146,7 +150,7 @@
   160,
   116,
   109,
-  189,
+  224,
   214,
   136
  ],
@@ -520,7 +524,7 @@
   "2026-12-22": 4,
   "2026-12-23": 11,
   "2026-12-24": 16,
-  "2026-12-25": 25
+  "2026-12-25": 66
  },
  "projects": {
   "appsec-saas-assessment-kit": {
@@ -628,9 +632,19 @@
    "language": "Go",
    "downloads": 0
   },
+  "powercut-boot": {
+   "stars": 0,
+   "language": "C",
+   "downloads": 0
+  },
   "realtime-market-dashboard": {
    "stars": 1,
    "language": null,
+   "downloads": 0
+  },
+  "rls-audit": {
+   "stars": 0,
+   "language": "TypeScript",
    "downloads": 0
   },
   "room-tune-engine": {
@@ -641,6 +655,11 @@
   "serial-protocol-analyzer": {
    "stars": 0,
    "language": "Python",
+   "downloads": 0
+  },
+  "shelf-configurator": {
+   "stars": 0,
+   "language": "TypeScript",
    "downloads": 0
   },
   "slot-math-demo": {
@@ -678,6 +697,11 @@
    "language": "Python",
    "downloads": 0
   },
+  "usb-bottleneck": {
+   "stars": 0,
+   "language": "C++",
+   "downloads": 0
+  },
   "vladimir120307-droid": {
    "stars": 1,
    "language": "Python",
@@ -693,10 +717,15 @@
    "language": "Python",
    "downloads": 0
   },
+  "wind-tunnel": {
+   "stars": 0,
+   "language": "TypeScript",
+   "downloads": 0
+  },
   "yandex-music-downloader": {
    "stars": 78,
    "language": "JavaScript",
-   "downloads": 9217
+   "downloads": 9226
   }
  }
 }
