@@ -24,8 +24,8 @@ def draw(d):
     items = [
         ("GitHub projects", d["repos"]), ("languages", len(d["languages"])), ("~ lines of code", round(d["lines"], -4)),
         ("contributions/year", sum(d["days"].values())), ("stars", d["stars"]), ("forks", d["forks"]),
-        ("release downloads", d["downloads"]), ("repository views", d["views"]), ("visitors, by day", d["visitors"]),
-        ("repository clones", d["clones"]), ("cloners, by day", d["cloners"]), ("active days/year", sum(1 for v in d["days"].values() if v)),
+        ("release downloads", d["downloads"]), ("repository views", d["views"]), ("unique visitors", d["visitors"]),
+        ("repository clones", d["clones"]), ("unique cloners", d["cloners"]), ("active days/year", sum(1 for v in d["days"].values() if v)),
     ]
     out = []
     for small in (False, True):

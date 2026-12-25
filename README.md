@@ -40,7 +40,7 @@
 
 <picture>
   <source media="(max-width: 640px)" srcset="img/panels/about-s.svg">
-  <img src="img/panels/about.svg" width="100%" alt="I'm an independent engineer with a lot of interesting projects of my own on GitHub: embedded firmware, automotive ECU work, binary reverse engineering, algorithmic trading, AI agents, DeFi, full-stack apps. Seventy-plus repos and counting. Pick anything below, there's something fun in every folder. From silicon to cloud, hex bytes to React components: I build what works.">
+  <img src="img/panels/about.svg" width="100%" alt="I'm an independent engineer with a lot of interesting projects of my own on GitHub: embedded firmware, automotive ECU work, binary reverse engineering, algorithmic trading, AI agents, DeFi, full-stack apps. Seventy-plus repos and counting. Pick anything below. There's something fun in every folder. From silicon to cloud, hex bytes to React components: I build what works.">
 </picture>
 
 > 💼 **Open for commercial work** → [Vladimir120307@gmail.com](mailto:Vladimir120307@gmail.com) · [Upwork](https://www.upwork.com/freelancers/vladmesh)
@@ -66,9 +66,9 @@
 </p>
 
 - **[boardcase](https://vladimir120307-droid.github.io/boardcase/)** ([code](https://github.com/vladimir120307-droid/boardcase)): drop a KiCad board in and get a printable case that fits it. 45 of 48 public boards pass every check. *TypeScript, three.js, Manifold in WebAssembly.*
-- **[can-log-explorer](https://vladimir120307-droid.github.io/can-log-explorer/)** ([code](https://github.com/vladimir120307-droid/can-log-explorer)): opens BLF, ASC, TRC, candump and CSV logs and decodes them with a DBC. 94,585 signal values checked, all equal to python-can and cantools. *Rust compiled to WebAssembly, React.*
+- **[can-log-explorer](https://vladimir120307-droid.github.io/can-log-explorer/)** ([code](https://github.com/vladimir120307-droid/can-log-explorer)): opens BLF, ASC, TRC, candump and CSV logs and decodes them with a DBC. 94,585 signal values checked, all matching python-can and cantools. *Rust compiled to WebAssembly, React.*
 - **[edger-vision](https://vladimir120307-droid.github.io/edger-vision/)** ([code](https://github.com/vladimir120307-droid/edger-vision)): finds the edges of a sawn board, picks the cuts worth the most and tells the PLC. Tested on simulated pictures. *Python, OpenCV, Modbus TCP.*
-- **[esp32-firmware-audit](https://vladimir120307-droid.github.io/esp32-firmware-audit/)** ([code](https://github.com/vladimir120307-droid/esp32-firmware-audit)): lists what an EN 18031 or Cyber Resilience Act assessment would stumble over. 29 checks, each with a fix. *Python, SBOM in CycloneDX, findings in SARIF.*
+- **[esp32-firmware-audit](https://vladimir120307-droid.github.io/esp32-firmware-audit/)** ([code](https://github.com/vladimir120307-droid/esp32-firmware-audit)): lists what an EN 18031 or Cyber Resilience Act assessment would flag. 29 checks, each with a fix. *Python, SBOM in CycloneDX, findings in SARIF.*
 
 There's also a [gallery of screens turned into code](https://vladimir120307-droid.github.io/mimic/) by [`mimic`](https://github.com/vladimir120307-droid/mimic).
 
@@ -80,7 +80,7 @@ There's also a [gallery of screens turned into code](https://vladimir120307-droi
 
 <picture>
   <source media="(max-width: 640px)" srcset="img/panels/pinout-s.svg">
-  <img src="img/panels/pinout.svg" width="100%" alt="My skills drawn as the pinout of a chip, 26 functions in seven groups">
+  <img src="img/panels/pinout.svg" width="100%" alt="My skills drawn as the pinout of a chip, 26 functions in six groups">
 </picture>
 
 <picture>
@@ -94,15 +94,15 @@ There's also a [gallery of screens turned into code](https://vladimir120307-droi
 
 ### 🚗 Automotive ECU & Tuning
 - **ECU calibration & remapping**: Stage 1/2/3, custom maps for torque, fuel, ignition, lambda, boost, EGT
-- **Flashing modes**: Bench · OBD · BDM · boot-mode · JTAG · NDS3 · Tricore boot
-- **ECU families**: Bosch EDC15/EDC16/EDC17/MEDC17/MED17, Siemens SIMOS, Delphi, Continental, Continental SIM2K, Denso, Magneti Marelli
+- **Flashing modes**: Bench · OBD · BDM · boot-mode · JTAG · NDS3 · TriCore boot
+- **ECU families**: Bosch EDC15/EDC16/EDC17/MEDC17/MED17, Siemens SIMOS, Delphi, Continental (incl. SIM2K), Denso, Magneti Marelli
 - **Off-solutions**: DPF · EGR · AdBlue · SCR · Lambda · DTC · Speed · Immo
 - **Diag protocols**: CAN 2.0 A/B · UDS (ISO 14229) · KWP2000 (ISO 14230) · OBD-II (ISO 15765) · J1939 · DoIP · J2534 Pass-Thru
-- **Tools**: WinOLS · ECM Titanium · TunerPro RT · PCMFlash · KESS · KTAG · MPPS · Galletto
+- **Tools**: WinOLS · ECM Titanium · TunerPro RT · PCMflash · KESS · K-TAG · MPPS · Galletto
 - **Hardware**: Vector CANoe/CANalyzer · PCAN-USB · Kvaser · J-Link · ST-Link · Lauterbach
 - **Other**: Immobilizer & transponder work, key learning, EEPROM read/crack
 - **CAN logs**: BLF · ASC · TRC · candump · CSV, DBC decoding, late messages, dropouts, counters and checksums nobody documented
-- **Beyond the engine**: instrument clusters, multimedia, body electronics, with K-Line and CAN adapters I built myself
+- **Beyond the engine**: instrument clusters, infotainment, body electronics, with K-Line and CAN adapters I built myself
 - **See it**: [`can-log-explorer`](https://github.com/vladimir120307-droid/can-log-explorer) · `tunerx` 🔒 · `ecu-flasher` 🔒
 
 </td>
@@ -111,13 +111,13 @@ There's also a [gallery of screens turned into code](https://vladimir120307-droi
 ### 🔬 Reverse Engineering & Binary
 - **Disassemblers / decompilers**: Ghidra · IDA Pro + Hex-Rays · Radare2 · Binary Ninja · JEB · objdump
 - **Debuggers**: x64dbg · GDB · LLDB · WinDbg · OpenOCD
-- **Architectures**: x86 / x86-64 · ARM Cortex-M/R/A · Thumb · Infineon Tricore · PowerPC e200 · Renesas RH850 · AVR · MIPS · RISC-V
+- **Architectures**: x86 / x86-64 · ARM Cortex-M/R/A · Thumb · Infineon TriCore · PowerPC e200 · Renesas RH850 · AVR · MIPS · RISC-V
 - **Firmware work**: unpacking, patching, signature/checksum bypass, anti-tamper analysis, encryption identification (XTEA / AES / proprietary)
 - **Binary patching**: in-place hex edits, structural rebuilds, custom loaders
 - **Embedded debugging**: JTAG · SWD · SWO trace · ETM trace
 - **Hardware sec**: glitching basics, voltage/timing fault injection, side-channel awareness
-- **Unknown protocols**: frame layout, length field, checksum and field types from a raw capture. 26 standard CRCs, private polynomials by brute force
-- **Legacy software**: old Windows programs patched in the binary so they run on Windows 11, ARM included
+- **Unknown protocols**: frame layout, length field, checksum and field types from a raw capture. 26 standard CRCs, custom polynomials by brute force
+- **Legacy software**: old Windows programs patched at the binary level so they run on Windows 11, ARM included
 - **See it**: [`serial-protocol-analyzer`](https://github.com/vladimir120307-droid/serial-protocol-analyzer)
 
 </td>
@@ -143,14 +143,14 @@ There's also a [gallery of screens turned into code](https://vladimir120307-droi
 
 ### 🔧 Embedded & IoT
 - **MCUs**: ESP32 (S2/S3/C3) · STM32 (F1/F4/H7) · ATmega · RP2040 · Raspberry Pi · Arduino
-- **Languages**: C · C++17/20 · Rust `no_std` · MicroPython · Assembly (ARM / AVR / Tricore)
+- **Languages**: C · C++17/20 · Rust `no_std` · MicroPython · Assembly (ARM / AVR / TriCore)
 - **RTOS / runtimes**: FreeRTOS · Zephyr · bare-metal · Arduino · ESP-IDF · PlatformIO
 - **Comms**: MQTT · CoAP · Modbus RTU/TCP · BLE · LoRaWAN · NB-IoT · WiFi · I2C · SPI · UART · I2S · RS-485 · 1-Wire
 - **OTA, secure boot, signed firmware, dual-bank updates**
 - **HW design**: KiCad schematics & PCB, soldering, scope/logic-analyzer debugging
 - **Sensors / actuators**: IMU, GNSS, BME, DHT, motor drivers, stepper, servo, ADC/DAC
 - **Fleets on customers' WiFi**: signed uploads, buffering in flash, a key per device and a way to revoke it
-- **Firmware audit**: unsigned updates, readable passwords, private keys, open debug ports, known ESP-IDF holes
+- **Firmware audit**: unsigned updates, readable passwords, private keys, open debug ports, known ESP-IDF vulnerabilities
 - **See it**: [`esp32-fleet-telemetry`](https://github.com/vladimir120307-droid/esp32-fleet-telemetry) · [`esp32-firmware-audit`](https://github.com/vladimir120307-droid/esp32-firmware-audit)
 
 </td>
@@ -164,7 +164,7 @@ There's also a [gallery of screens turned into code](https://vladimir120307-droi
 - **Classical ML**: scikit-learn · XGBoost · LightGBM · CatBoost
 - **Data**: Pandas · NumPy · Polars · DuckDB · Apache Arrow
 - **Computer vision**: OpenCV · screenshot → working code (`mimic`)
-- **OSINT / scraping**: 65+ regex secret patterns, RU registries (ЕГРЮЛ/ФССП), VK/Telegram/Yandex, MCP server integration
+- **OSINT / scraping**: 65+ regex secret patterns, Russian registries (EGRUL/FSSP), VK/Telegram/Yandex, MCP server integration
 - **Agents & tools**: MCP servers · tool calling · structured outputs
 - **Local inference**: ONNX Runtime · sentence-transformers · hnswlib
 - **Explainable scoring**: gradient boosting with transparent rules, SHAP, ablation, fairness checks
@@ -181,8 +181,8 @@ There's also a [gallery of screens turned into code](https://vladimir120307-droi
 - **On-chain bots**: Solana AI portfolio manager, autonomous trade execution
 - **Wallets**: multi-chain Flutter wallet with biometric auth, hardware wallet integration (Ledger / Trezor)
 - **Stablecoin / yield strategies, on-chain analytics**
-- **Solana programs**: Anchor checks every rebalance on chain: agent key, emergency stop, frequency, allocation limits
-- **Clients**: Hyperliquid · solders · Solana web3.js · web3dart
+- **Solana programs**: an Anchor program checks every rebalance on chain (agent key, emergency stop, frequency, allocation limits)
+- **Client libraries**: Hyperliquid SDK · solders · Solana web3.js · web3dart
 - **See it**: [`solana-ai-portfolio-manager`](https://github.com/vladimir120307-droid/solana-ai-portfolio-manager)
 
 </td>
@@ -192,7 +192,7 @@ There's also a [gallery of screens turned into code](https://vladimir120307-droi
 
 ### 🌐 Full-Stack & Mobile
 - **Backend**: FastAPI · Django · Flask · Express · Node.js · .NET 6/8 · gRPC · WebSocket · REST
-- **Frontend**: React · Next.js · TypeScript · TailwindCSS · Material 3 · D3.js · TradingView Charting Library
+- **Frontend**: React · Next.js · TypeScript · Tailwind CSS · Material 3 · D3.js · TradingView Charting Library
 - **Mobile**: Flutter (Dart) — iOS & Android · Health Connect · biometric auth
 - **Desktop**: Qt6 / C++ · WPF / .NET · Electron · PySide6
 - **Auth**: OAuth2 · JWT · Passkeys · Biometric · 2FA
@@ -201,7 +201,7 @@ There's also a [gallery of screens turned into code](https://vladimir120307-droi
 - **More frontend**: Vue · Vite · Radix UI · React Query · Zustand · zod · three.js · Recharts
 - **More backend**: NestJS · tRPC · Drizzle · SQLAlchemy · Alembic · Pydantic · Supabase
 - **More mobile**: BLoC · Riverpod · go_router · Dio · Firebase Messaging · Bluetooth LE · Kotlin with Jetpack Compose
-- **Local payments**: Khalti · eSewa
+- **Payments in Nepal**: Khalti · eSewa
 - **See it**: [`flutter-ble-heart-rate`](https://github.com/vladimir120307-droid/flutter-ble-heart-rate) · [`solana-ai-portfolio-manager`](https://github.com/vladimir120307-droid/solana-ai-portfolio-manager)
 
 </td>
@@ -241,8 +241,8 @@ There's also a [gallery of screens turned into code](https://vladimir120307-droi
 ### 📐 3D, CAD & Geometry
 - **CAD in the browser**: three.js · Manifold · solid modelling in a web worker
 - **Formats**: KiCad boards · 3MF · STL · CAD meshes · point clouds
-- **Ready to print**: closed meshes, no overlaps, halves that slide on, laid out to print without support
-- **Inspection**: scan to CAD by point pairs and ICP, deviation heat maps, a C++ plugin for CloudCompare
+- **Ready to print**: closed meshes, no overlaps, halves that slide onto the board, laid out to print without support
+- **Inspection**: scan-to-CAD alignment by point pairs and ICP, deviation heat maps, a C++ plugin for CloudCompare
 - **In Python**: trimesh · manifold3d · Shapely
 - **See it**: [`boardcase`](https://github.com/vladimir120307-droid/boardcase) · `DeviationHeatMapPlugin` 🔒
 
@@ -264,10 +264,10 @@ There's also a [gallery of screens turned into code](https://vladimir120307-droi
 <td width="50%" valign="top">
 
 ### 🛡️ Security & Compliance
-- **Firmware**: EN 18031 · EU Cyber Resilience Act · evidence with its place in the file and a fix
-- **Supply chain**: SBOM in CycloneDX 1.6 · SARIF for GitHub code scanning · published ESP-IDF holes
+- **Firmware**: EN 18031 · EU Cyber Resilience Act · each finding with its evidence, its place in the file and a fix
+- **Supply chain**: SBOM in CycloneDX 1.6 · SARIF for GitHub code scanning · published ESP-IDF vulnerabilities
 - **AppSec**: multi-tenant SaaS · OWASP WSTG and ASVS · CVSS 4.0 · rules of engagement · report and retest
-- **Secrets**: 65+ leak patterns, read-only validators, keys and passwords inside images
+- **Secrets**: 65+ leak patterns, read-only validators, keys and passwords inside firmware images
 - **Mail**: SPF · DKIM · DMARC · MTA-STS · TLS reporting
 - **Applied crypto**: HMAC-SHA256 · RSA and ECDSA signatures · AES · XTEA
 - **See it**: [`esp32-firmware-audit`](https://github.com/vladimir120307-droid/esp32-firmware-audit) · [`appsec-saas-assessment-kit`](https://github.com/vladimir120307-droid/appsec-saas-assessment-kit) · [`glaz-dyavola`](https://github.com/vladimir120307-droid/glaz-dyavola) · [`email-deliverability-checker`](https://github.com/vladimir120307-droid/email-deliverability-checker)
@@ -282,7 +282,7 @@ There's also a [gallery of screens turned into code](https://vladimir120307-droi
 - **C++ and Qt**: Qt5 · Qt6 · native screen capture
 - **Python**: PyQt6 · PySide6 · single-file builds with Nuitka and PyInstaller
 - **Web on the desktop**: Electron · browser extensions on Manifest V3
-- **Scripts & installers**: PowerShell with its own window · Batch · NSIS
+- **Scripts & installers**: PowerShell scripts with a GUI · Batch · NSIS
 - **See it**: [`kiosk-launcher`](https://github.com/vladimir120307-droid/kiosk-launcher) · [`epson-l3250-reset`](https://github.com/vladimir120307-droid/epson-l3250-reset) · [`serial-protocol-analyzer`](https://github.com/vladimir120307-droid/serial-protocol-analyzer) · `qt-system-monitor` 🔒 · `driver-updater` 🔒
 
 </td>
@@ -317,7 +317,7 @@ There's also a [gallery of screens turned into code](https://vladimir120307-droi
 - **Exact odds**: slots · baccarat · roulette · blackjack · side bets fitted to a target return
 - **Monte Carlo**: every exact number checked by simulation
 - **Honest tests**: walk-forward · placebo strategies · survivorship · real costs
-- **Optimisation**: cutting plans · dynamic programming · parameter search
+- **Optimization**: cutting plans · dynamic programming · parameter search
 - **Tools**: NumPy · SciPy · SymPy · mpmath · scikit-learn
 - **See it**: [`slot-math-demo`](https://github.com/vladimir120307-droid/slot-math-demo) · [`table-games-math`](https://github.com/vladimir120307-droid/table-games-math) · [`backtest-engine`](https://github.com/vladimir120307-droid/backtest-engine)
 
@@ -327,7 +327,7 @@ There's also a [gallery of screens turned into code](https://vladimir120307-droi
 <td width="50%" valign="top">
 
 ### 🤝 Bots, Scraping & Integrations
-- **Telegram**: aiogram · python-telegram-bot · Telegram Stars · ad labelling through ORD APIs
+- **Telegram**: aiogram · python-telegram-bot · Telegram Stars · ad labelling through Russian ad data operators (ORD)
 - **Webhooks**: TradingView alerts turned into Binance, Bybit and OKX orders
 - **Scraping**: robots.txt · rate limits · resume after a stop · ETag caching · schema checks · change history
 - **Office files**: Excel and PowerPoint written from code
@@ -396,14 +396,14 @@ There's also a [gallery of screens turned into code](https://vladimir120307-droi
   <img src="img/panels/stack-databases.svg" width="415" alt="Databases and messaging: PostgreSQL, MongoDB, Redis, SQLite, MySQL, ClickHouse, InfluxDB, TimescaleDB, DuckDB, Arrow, Parquet, Supabase, RabbitMQ, Kafka, NATS, SQLAlchemy, Drizzle">
   <img src="img/panels/stack-devops.svg" width="415" alt="DevOps and infrastructure: Docker, Kubernetes, Linux, Nginx, AWS, GitHub Actions, Terraform, Ansible, Grafana, Prometheus, Sentry, Cloudflare, Helm, GitLab CI, Loki, Caddy, Traefik, Hetzner">
   <img src="img/panels/stack-embedded.svg" width="415" alt="Embedded and hardware: ESP32, STM32, Arduino, Raspberry Pi, RP2040, AVR, FreeRTOS, Zephyr, ESP-IDF, PlatformIO, KiCad, I2C, SPI, I2S, JTAG, SWD, OTA, Secure boot">
-  <img src="img/panels/stack-industrial.svg" width="415" alt="Industrial and wireless: Modbus TCP, Modbus RTU, RS-485, PLC, HMI, MQTT, CoAP, Bluetooth LE, Wi-Fi CSI, UWB, LoRaWAN, NB-IoT, SNMP, PC/SC, NFC, GNSS, IMU, Steppers and servos">
-  <img src="img/panels/stack-automotive.svg" width="415" alt="Automotive and ECU: CAN bus, UDS ISO 14229, OBD-II, KWP2000, J1939, DoIP, J2534, K-Line, Bosch EDC17, MED17, SIMOS, Delphi, WinOLS, TunerPro, ECM Titanium, PCMFlash, DBC, BLF, Vector CANoe">
-  <img src="img/panels/stack-reverse.svg" width="415" alt="Reverse engineering: Ghidra, IDA Pro, Radare2, Binary Ninja, x64dbg, WinDbg, GDB, OpenOCD, J-Link, Arm Cortex, TriCore, PowerPC, RH850, x86-64, RISC-V, MIPS, Wireshark, LLDB, JEB, Lauterbach">
+  <img src="img/panels/stack-industrial.svg" width="415" alt="Industrial and wireless: Modbus TCP, Modbus RTU, RS-485, PLC, HMI, MQTT, CoAP, Bluetooth LE, WiFi CSI, UWB, LoRaWAN, NB-IoT, SNMP, PC/SC, NFC, GNSS, IMU, Steppers and servos">
+  <img src="img/panels/stack-automotive.svg" width="415" alt="Automotive and ECU: CAN bus, UDS ISO 14229, OBD-II, KWP2000, J1939, DoIP, J2534, K-Line, Bosch EDC17, MED17, SIMOS, Delphi, WinOLS, TunerPro, ECM Titanium, PCMflash, DBC, BLF, Vector CANoe">
+  <img src="img/panels/stack-reverse.svg" width="415" alt="Reverse engineering: Ghidra, IDA Pro, Radare2, Binary Ninja, x64dbg, WinDbg, GDB, OpenOCD, J-Link, ARM Cortex, TriCore, PowerPC, RH850, x86-64, RISC-V, MIPS, Wireshark, LLDB, JEB, Lauterbach">
   <img src="img/panels/stack-trading.svg" width="415" alt="Trading and crypto: Binance, Bybit, OKX, Hyperliquid, IBKR, MetaTrader 5, TradingView, Databento, Ethereum, Solana, Anchor, Web3, Foundry, Hardhat, DeFi, MEV">
   <img src="img/panels/stack-ai.svg" width="415" alt="AI and data: PyTorch, TensorFlow, scikit-learn, Transformers, ONNX, Ollama, MCP, OpenAI API, Anthropic API, Pandas, NumPy, Polars, SciPy, Jupyter, XGBoost, CatBoost">
   <img src="img/panels/stack-vision.svg" width="415" alt="Vision, 3D and CAD: OpenCV, ArUco, three.js, WebGL, Manifold, trimesh, Shapely, CloudCompare, KiCad boards, 3MF, STL, Point clouds, ICP">
   <img src="img/panels/stack-security.svg" width="415" alt="Security and compliance: EN 18031, EU CRA, SBOM CycloneDX, SARIF, OWASP ASVS, CVSS 4.0, HMAC, RSA / ECDSA, AES, SPF, DKIM, DMARC, MTA-STS">
-  <img src="img/panels/stack-apps.svg" width="415" alt="Desktop and mobile: WPF, WebView2, WMI, Qt 6, PySide6, Electron, NSIS, Flutter, Riverpod, BLoC, Android, Compose, Health Connect, Browser extensions">
+  <img src="img/panels/stack-apps.svg" width="415" alt="Desktop and mobile: WPF, WebView2, WMI, Qt6, PySide6, Electron, NSIS, Flutter, Riverpod, BLoC, Android, Compose, Health Connect, Browser extensions">
   <img src="img/panels/stack-tools.svg" width="415" alt="Tools and services: Git, GitHub, VS Code, Vim, Postman, Selenium, Playwright, pytest, Vitest, Ruff, CMake, FFmpeg, Telegram, Stripe, Firebase">
 </p>
 
@@ -424,7 +424,7 @@ Custom maps, performance remaps, DPF/EGR/AdBlue solutions, stage tuning for dies
 <td width="33%" valign="top" align="center">
 
 ### 🔬 Firmware Reversing
-Disassembling proprietary firmware blobs, finding maps & checksums, patching binaries, bypassing signature checks. Work with Tricore, ARM Cortex-M/R, PowerPC, RH850 architectures used by modern automotive controllers.
+Disassembling proprietary firmware blobs, finding maps & checksums, patching binaries, bypassing signature checks. Work with TriCore, ARM Cortex-M/R, PowerPC, RH850 architectures used by modern automotive controllers.
 
 **Stack:** Ghidra · IDA Pro · Radare2 · Binary Ninja · GDB · OpenOCD
 
@@ -432,9 +432,9 @@ Disassembling proprietary firmware blobs, finding maps & checksums, patching bin
 <td width="33%" valign="top" align="center">
 
 ### 🚌 Automotive Protocols
-Production-grade implementations for CAN-bus, UDS (ISO 14229), KWP2000, J1939, OBD-II, DoIP. Custom diagnostic & flashing tools for tuning studios and service shops. Integration with Vector CAN hardware, PCAN, J2534 pass-thru.
+Production-grade implementations for CAN bus, UDS (ISO 14229), KWP2000, J1939, OBD-II, DoIP. Custom diagnostic & flashing tools for tuning studios and service shops. Integration with Vector CAN hardware, PCAN, J2534 pass-thru.
 
-**Stack:** C / C++ / Python · python-can · socketcan · J2534 · Vector CANoe
+**Stack:** C / C++ / Python · python-can · SocketCAN · J2534 · Vector CANoe
 
 </td>
 </tr>
@@ -453,7 +453,7 @@ Cameras, calibration, measurement and the decision that follows, all the way to 
 <td width="33%" valign="top" align="center">
 
 ### 📡 Connected Devices
-Firmware, signed uploads, a server that keeps customers apart, a dashboard. Then the audit: what EN 18031 and the Cyber Resilience Act will ask about, found in the image itself.
+Firmware, signed uploads, a server that keeps each customer's data separate, a dashboard. Then the audit: what EN 18031 and the Cyber Resilience Act will ask about, found in the firmware image itself.
 
 **Stack:** [`esp32-fleet-telemetry`](https://github.com/vladimir120307-droid/esp32-fleet-telemetry) · [`esp32-firmware-audit`](https://github.com/vladimir120307-droid/esp32-firmware-audit) · ESP-IDF · FastAPI
 
@@ -477,10 +477,10 @@ Order books, risk checks, copy trading and backtests that try hard not to lie. L
 
 ## 🚀 Featured Projects
 
-### 🎵 Most Downloaded
+### 🎵 Media & Desktop Tools
 
 <p align="center">
-  <a href="https://github.com/vladimir120307-droid/yandex-music-downloader"><img src="img/panels/card-yandex-music-downloader.svg" width="415" alt="yandex-music-downloader: Saves music from Yandex Music, YouTube and 1800+ sites in FLAC or MP3. Browser extension, Windows and Android."></a>
+  <a href="https://github.com/vladimir120307-droid/yandex-music-downloader"><img src="img/panels/card-yandex-music-downloader.svg" width="415" alt="yandex-music-downloader: Saves music from Yandex Music, YouTube and 1800+ other sites in FLAC or MP3. Browser extension, Windows and Android."></a>
   <a href="https://github.com/vladimir120307-droid/mimic"><img src="img/panels/card-mimic.svg" width="415" alt="mimic: Turns a screenshot or a screen recording into working Flutter, HTML or React code."></a>
   <a href="https://github.com/vladimir120307-droid/epson-l3250-reset"><img src="img/panels/card-epson-l3250-reset.svg" width="415" alt="epson-l3250-reset: Resets the waste ink counter of an Epson L3250 over the network. One window, a few buttons."></a>
   <a href="https://github.com/vladimir120307-droid/kiosk-launcher"><img src="img/panels/card-kiosk-launcher.svg" width="415" alt="kiosk-launcher: Keeps one web page fullscreen on Windows. Kill it and it is back in under two seconds."></a>
@@ -500,7 +500,7 @@ Order books, risk checks, copy trading and backtests that try hard not to lie. L
 <p align="center">
   <a href="https://github.com/vladimir120307-droid/esp32-fleet-telemetry"><img src="img/panels/card-esp32-fleet-telemetry.svg" width="415" alt="esp32-fleet-telemetry: Firmware, signed uploads, server, dashboard. 40 simulated devices, 24 h with outages, nothing lost."></a>
   <a href="https://github.com/vladimir120307-droid/serial-protocol-analyzer"><img src="img/panels/card-serial-protocol-analyzer.svg" width="415" alt="serial-protocol-analyzer: Takes a capture of an unknown protocol and finds the frames, length, checksum and fields."></a>
-  <a href="https://github.com/vladimir120307-droid/aruco-alignment-demo"><img src="img/panels/card-aruco-alignment-demo.svg" width="415" alt="aruco-alignment-demo: Guides a tool into place by a ring of markers. Median error 0.02° on 1,400 rendered frames."></a>
+  <a href="https://github.com/vladimir120307-droid/aruco-alignment-demo"><img src="img/panels/card-aruco-alignment-demo.svg" width="415" alt="aruco-alignment-demo: Guides a tool into place with a ring of markers. Median error 0.02° on 1,400 rendered frames."></a>
   <a href="https://github.com/vladimir120307-droid/flutter-ble-heart-rate"><img src="img/panels/card-flutter-ble-heart-rate.svg" width="415" alt="flutter-ble-heart-rate: Bluetooth heart rate straps in Flutter: zones, HRV, signal loss and reconnects."></a>
 </p>
 
@@ -531,13 +531,13 @@ Order books, risk checks, copy trading and backtests that try hard not to lie. L
 #### 🎵 Media & Tools
 | Project | Stack | Description |
 |---------|-------|-------------|
-| [`yandex-music-downloader`](https://github.com/vladimir120307-droid/yandex-music-downloader) | Python + Chrome Ext | Music and video from Yandex Music, YouTube, SoundCloud, VK and 1800+ sites |
+| [`yandex-music-downloader`](https://github.com/vladimir120307-droid/yandex-music-downloader) | Python + Chrome Ext | Music and video from Yandex Music, YouTube, SoundCloud, VK and 1800+ other sites |
 | [`mimic`](https://github.com/vladimir120307-droid/mimic) | Python / C++ | Record screen → working code. Flutter, HTML, React with Material 3 + Tailwind |
 | [`glaz-dyavola`](https://github.com/vladimir120307-droid/glaz-dyavola) | Python | OSINT toolkit with Russian registries, VK, Telegram and 65+ secret patterns |
 | [`wavesight`](https://github.com/vladimir120307-droid/wavesight) | Rust | WiFi & UWB sensing platform — presence, motion, breath without cameras |
 | [`mneme`](https://github.com/vladimir120307-droid/mneme) | Python | Local-first AI agent with long-term memory on top of any LLM |
 | [`epson-l3250-reset`](https://github.com/vladimir120307-droid/epson-l3250-reset) | PowerShell | Resets the waste ink counter of an Epson L3250 over the network |
-| [`joker`](https://github.com/vladimir120307-droid/joker) | JavaScript | Browser extension and app: a page doesn't learn that you left its window or tab |
+| [`joker`](https://github.com/vladimir120307-droid/joker) | JavaScript | Browser extension and app that keep a page from noticing you switched to another window or tab |
 | [`netprobe`](https://github.com/vladimir120307-droid/netprobe) | Go | Network diagnostics in one binary |
 | [`kiosk-launcher`](https://github.com/vladimir120307-droid/kiosk-launcher) | C# / WebView2 | One web page fullscreen on Windows, brought back whatever happens |
 
@@ -584,8 +584,7 @@ Order books, risk checks, copy trading and backtests that try hard not to lie. L
 | `esp32-smart-controller` 🔒 | C/C++ / ESP32 | IoT controller with MQTT, OLED, web dashboard |
 | [`esp32-fleet-telemetry`](https://github.com/vladimir120307-droid/esp32-fleet-telemetry) | C++ / Python | Firmware to dashboard for device fleets on customers' WiFi |
 | [`esp32-firmware-audit`](https://github.com/vladimir120307-droid/esp32-firmware-audit) | Python | 29 checks for EN 18031 and the Cyber Resilience Act |
-| `tunerx` 🔒 | Python | Professional ECU tuning & flashing tool |
-| `ecu-flasher` 🔒 | Python | Professional ECU tuning & flashing tool |
+| `tunerx` 🔒 / `ecu-flasher` 🔒 | Python | Professional ECU tuning & flashing tools |
 | [`can-log-explorer`](https://github.com/vladimir120307-droid/can-log-explorer) | Rust / WebAssembly | CAN logs in the browser, decoded with a DBC |
 | [`serial-protocol-analyzer`](https://github.com/vladimir120307-droid/serial-protocol-analyzer) | Python / Qt | Works out an unknown serial protocol from a capture |
 | [`edger-vision`](https://github.com/vladimir120307-droid/edger-vision) | Python / OpenCV | Machine vision for a sawmill edger |
@@ -601,7 +600,7 @@ Order books, risk checks, copy trading and backtests that try hard not to lie. L
 | [`appsec-saas-assessment-kit`](https://github.com/vladimir120307-droid/appsec-saas-assessment-kit) | Docs | Method, templates and a sample report for SaaS security assessments |
 | [`slot-math-demo`](https://github.com/vladimir120307-droid/slot-math-demo) | Python | Exact return of a slot game, checked with Monte Carlo |
 | [`table-games-math`](https://github.com/vladimir120307-droid/table-games-math) | Python | Baccarat, roulette, blackjack and a side bet of my own |
-| [`gov-subsidy-scoring`](https://github.com/vladimir120307-droid/gov-subsidy-scoring) | Python / Streamlit | Ranking of 2,908 producers from 36,651 subsidy records, hackathon case |
+| [`gov-subsidy-scoring`](https://github.com/vladimir120307-droid/gov-subsidy-scoring) | Python / Streamlit | Ranking of 2,908 agricultural producers from 36,651 subsidy records, hackathon project |
 | [`invision-u-scoring`](https://github.com/vladimir120307-droid/invision-u-scoring) | Python / Streamlit | Admissions scoring with an explanation for every score |
 
 #### 📄 Private Work, Without Names
@@ -612,8 +611,8 @@ Order books, risk checks, copy trading and backtests that try hard not to lie. L
 | Funding arbitrage across nine exchanges | Python, C++ | Results rebuilt from exchange records, trade by trade |
 | Strategy factory for NQ futures | Python | 828 candidates tested, 16 passed the gates |
 | Fitness app | Flutter, Kotlin, NestJS | Steps, leaderboards, rewards, 338 tests |
-| USB plotter emulator | Raspberry Pi | Captures the jobs of industrial equipment |
-| Ad compliance bot | Python, Telegram | Labels ads through an ORD API |
+| USB plotter emulator | Raspberry Pi | Captures the jobs that industrial equipment sends to it |
+| Ad compliance bot | Python, Telegram | Labels ads through the API of a Russian ad data operator (ORD) |
 
 <sub>🔒 is a private repository. Ask, and I'll tell you what I can.</sub>
 
@@ -649,7 +648,7 @@ Order books, risk checks, copy trading and backtests that try hard not to lie. L
 
 ## 📡 Live Repository Telemetry
 
-> Collected every day across all my repositories: views, clones, release downloads, stars and forks. GitHub's Traffic API only exposes a rolling 14-day window, so the all-time counters keep accumulating in [`data/traffic_history.json`](data/traffic_history.json) via a scheduled GitHub Action.
+> Collected every day across my public repositories: views, clones, release downloads, stars and forks. GitHub's Traffic API only exposes a rolling 14-day window, so the all-time counters keep accumulating in [`data/traffic_history.json`](data/traffic_history.json) via a scheduled GitHub Action.
 
 <picture>
   <source media="(max-width: 640px)" srcset="img/panels/traffic-s.svg">

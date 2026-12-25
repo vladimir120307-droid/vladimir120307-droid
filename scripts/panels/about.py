@@ -3,7 +3,7 @@ from .kit import C, Panel, n, width, wrap
 
 TEXT = [
     "I'm an independent engineer with a lot of interesting projects of my own on GitHub: embedded firmware, automotive ECU work, binary reverse engineering, algorithmic trading, AI agents, DeFi, full-stack apps. Seventy-plus repos and counting.",
-    "Pick anything below, there's something fun in every folder.",
+    "Pick anything below. There's something fun in every folder.",
     "From silicon to cloud, hex bytes to React components: I build what works.",
 ]
 

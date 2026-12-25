@@ -2,12 +2,12 @@
 from .kit import C, Panel, n, width
 
 GROUPS = [
-    ("Automotive, reverse, security", "#ff7a59", [
+    ("Automotive, reversing, security", "#ff7a59", [
         ("ECU", ["Bosch", "Siemens", "Delphi", "KWP2000"]), ("CAN", ["UDS", "J1939", "DBC", "BLF/ASC"]),
-        ("Reverse", ["Ghidra", "IDA Pro", "Radare2", "ARM"]), ("Security", ["SBOM", "EN 18031", "CRA", "AppSec"])]),
+        ("Reversing", ["Ghidra", "IDA", "Radare2", "ARM"]), ("Security", ["SBOM", "EN 18031", "CRA", "AppSec"])]),
     ("Embedded and hardware", "#f0bf4c", [
         ("Firmware", ["ESP-IDF", "FreeRTOS", "Zephyr"]), ("MCU", ["ESP32", "STM32", "RP2040", "AVR"]), ("Board", ["KiCad", "JTAG/SWD", "scope"]),
-        ("Bus", ["I2C", "SPI", "RS-485", "K-Line"]), ("Radio", ["BLE", "Wi-Fi CSI", "UWB", "MQTT"]), ("PLC", ["Modbus TCP", "Modbus RTU", "HMI"])]),
+        ("Bus", ["I2C", "SPI", "RS-485", "K-Line"]), ("Radio", ["BLE", "WiFi CSI", "UWB", "MQTT"]), ("PLC", ["Modbus TCP", "Modbus RTU", "HMI"])]),
     ("Vision, 3D, signals", "#35b583", [
         ("Vision", ["OpenCV", "ArUco", "calibration"]), ("3D", ["three.js", "Manifold", "STL/3MF"]), ("DSP", ["FFT", "Web Audio", "EQ filters"])]),
     ("Trading and blockchain", "#ff78b0", [

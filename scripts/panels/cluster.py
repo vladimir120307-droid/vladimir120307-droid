@@ -78,7 +78,7 @@ def draw(d):
             p += f'<g class="{cls}"><path transform="translate({cx} {cy - 22})scale({k})" d="M0 0C-17 0-23-13-19-25C-17-19-13-17-10-18C-13-31-5-43 5-50C4-41 9-37 14-30C21-20 20 0 0 0Z" fill="{c}"/></g>'
         p += "</g></g>"
         p.text(cx, cy + 27, str(cur), 48, "silk", "d", at="middle")
-        p.text(cx, cy + 47, "day now" if cur == 1 else "days in a row now", 11.5, "silk2", at="middle")
+        p.text(cx, cy + 47, "day so far" if cur == 1 else "days in a row now", 11.5, "silk2", at="middle")
         p.text(cx, cy + r + 21, f"since {day(since)}" if cur else "the next one starts here", 12, "silk2", at="middle")
         out.append(p.save())
     return out

@@ -11,14 +11,14 @@ SHEETS = [
     ("databases", "Databases and messaging", "postgresql:PostgreSQL|mongodb:MongoDB|redis:Redis|sqlite:SQLite|mysql:MySQL|clickhouse:ClickHouse|influxdb:InfluxDB|TimescaleDB|duckdb:DuckDB|apachearrow:Arrow|Parquet|supabase:Supabase|rabbitmq:RabbitMQ|apachekafka:Kafka|NATS|sqlalchemy:SQLAlchemy|drizzle:Drizzle"),
     ("devops", "DevOps and infrastructure", "docker:Docker|kubernetes:Kubernetes|linux:Linux|nginx:Nginx|amazonwebservices:AWS|githubactions:GitHub Actions|terraform:Terraform|ansible:Ansible|grafana:Grafana|prometheus:Prometheus|sentry:Sentry|cloudflare:Cloudflare|Helm|GitLab CI|Loki|Caddy|Traefik|Hetzner"),
     ("embedded", "Embedded and hardware", "espressif:ESP32|stmicroelectronics:STM32|arduino:Arduino|raspberrypi:Raspberry Pi|RP2040|AVR|FreeRTOS|Zephyr|ESP-IDF|platformio:PlatformIO|kicad:KiCad|I2C|SPI|I2S|JTAG|SWD|OTA|Secure boot"),
-    ("industrial", "Industrial and wireless", "Modbus TCP|Modbus RTU|RS-485|PLC|HMI|mqtt:MQTT|CoAP|bluetooth:Bluetooth LE|Wi-Fi CSI|UWB|LoRaWAN|NB-IoT|SNMP|PC/SC|NFC|GNSS|IMU|Steppers and servos"),
-    ("automotive", "Automotive and ECU", "CAN bus|UDS ISO 14229|OBD-II|KWP2000|J1939|DoIP|J2534|K-Line|Bosch EDC17|MED17|SIMOS|Delphi|WinOLS|TunerPro|ECM Titanium|PCMFlash|DBC|BLF|Vector CANoe"),
-    ("reverse", "Reverse engineering", "Ghidra|IDA Pro|Radare2|Binary Ninja|x64dbg|WinDbg|GDB|OpenOCD|J-Link|arm:Arm Cortex|TriCore|PowerPC|RH850|x86-64|RISC-V|MIPS|wireshark:Wireshark|LLDB|JEB|Lauterbach"),
+    ("industrial", "Industrial and wireless", "Modbus TCP|Modbus RTU|RS-485|PLC|HMI|mqtt:MQTT|CoAP|bluetooth:Bluetooth LE|WiFi CSI|UWB|LoRaWAN|NB-IoT|SNMP|PC/SC|NFC|GNSS|IMU|Steppers and servos"),
+    ("automotive", "Automotive and ECU", "CAN bus|UDS ISO 14229|OBD-II|KWP2000|J1939|DoIP|J2534|K-Line|Bosch EDC17|MED17|SIMOS|Delphi|WinOLS|TunerPro|ECM Titanium|PCMflash|DBC|BLF|Vector CANoe"),
+    ("reverse", "Reverse engineering", "Ghidra|IDA Pro|Radare2|Binary Ninja|x64dbg|WinDbg|GDB|OpenOCD|J-Link|arm:ARM Cortex|TriCore|PowerPC|RH850|x86-64|RISC-V|MIPS|wireshark:Wireshark|LLDB|JEB|Lauterbach"),
     ("trading", "Trading and crypto", "binance:Binance|Bybit|OKX|Hyperliquid|IBKR|MetaTrader 5|tradingview:TradingView|Databento|ethereum:Ethereum|solana:Solana|Anchor|web3dotjs:Web3|Foundry|Hardhat|DeFi|MEV"),
     ("ai", "AI and data", "pytorch:PyTorch|tensorflow:TensorFlow|scikitlearn:scikit-learn|huggingface:Transformers|onnx:ONNX|ollama:Ollama|modelcontextprotocol:MCP|OpenAI API|anthropic:Anthropic API|pandas:Pandas|numpy:NumPy|polars:Polars|scipy:SciPy|jupyter:Jupyter|XGBoost|CatBoost"),
     ("vision", "Vision, 3D and CAD", "opencv:OpenCV|ArUco|threedotjs:three.js|webgl:WebGL|Manifold|trimesh|Shapely|CloudCompare|KiCad boards|3MF|STL|Point clouds|ICP"),
     ("security", "Security and compliance", "EN 18031|EU CRA|SBOM CycloneDX|SARIF|owasp:OWASP ASVS|CVSS 4.0|HMAC|RSA / ECDSA|AES|SPF|DKIM|DMARC|MTA-STS"),
-    ("apps", "Desktop and mobile", "WPF|WebView2|WMI|qt:Qt 6|PySide6|electron:Electron|NSIS|flutter:Flutter|Riverpod|BLoC|android:Android|jetpackcompose:Compose|Health Connect|Browser extensions"),
+    ("apps", "Desktop and mobile", "WPF|WebView2|WMI|qt:Qt6|PySide6|electron:Electron|NSIS|flutter:Flutter|Riverpod|BLoC|android:Android|jetpackcompose:Compose|Health Connect|Browser extensions"),
     ("tools", "Tools and services", "git:Git|github:GitHub|VS Code|vim:Vim|Postman|selenium:Selenium|Playwright|pytest:pytest|vitest:Vitest|ruff:Ruff|cmake:CMake|ffmpeg:FFmpeg|telegram:Telegram|stripe:Stripe|firebase:Firebase"),
 ]
 COLOR = dict(zip(

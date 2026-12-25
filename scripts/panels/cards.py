@@ -7,14 +7,14 @@ from .kit import C, Panel, n, width, wrap
 V, G, G2, S2, OFF, GRN, RED = C["data"], C["gold"], C["gold2"], C["silk2"], "#3a2580", "#4bc98d", "#ff6b6b"
 LANG = {"Python": "#4b8bd0", "JavaScript": "#f1e05a", "TypeScript": "#4c8fe0", "Rust": "#dea584", "Go": "#00add8", "C#": "#3fb950", "Dart": "#00b4ab", "PowerShell": "#5391fe", "C++": "#f34b7d"}
 TEXT = {
-    "yandex-music-downloader": "Saves music from Yandex Music, YouTube and 1800+ sites in FLAC or MP3. Browser extension, Windows and Android.",
+    "yandex-music-downloader": "Saves music from Yandex Music, YouTube and 1800+ other sites in FLAC or MP3. Browser extension, Windows and Android.",
     "mimic": "Turns a screenshot or a screen recording into working Flutter, HTML or React code.",
     "epson-l3250-reset": "Resets the waste ink counter of an Epson L3250 over the network. One window, a few buttons.",
     "kiosk-launcher": "Keeps one web page fullscreen on Windows. Kill it and it is back in under two seconds.",
     "esp32-fleet-telemetry": "Firmware, signed uploads, server, dashboard. 40 simulated devices, 24 h with outages, nothing lost.",
     "wavesight": "Senses presence and motion through WiFi and UWB signals. ESP32 nodes, a Rust server, no cameras.",
     "serial-protocol-analyzer": "Takes a capture of an unknown protocol and finds the frames, length, checksum and fields.",
-    "aruco-alignment-demo": "Guides a tool into place by a ring of markers. Median error 0.02° on 1,400 rendered frames.",
+    "aruco-alignment-demo": "Guides a tool into place with a ring of markers. Median error 0.02° on 1,400 rendered frames.",
     "tradingview-webhook-bot": "Turns TradingView alerts into orders on Binance, Bybit and OKX, with stops and risk limits.",
     "trade-copier-engine": "Copies fills to hundreds of accounts. 35,217 test orders, 380 double fills prevented.",
     "backtest-engine": "Catches lookahead, unrealistic fills and lucky parameters before they cost money.",
