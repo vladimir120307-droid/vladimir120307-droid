@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-25 09:51",
+ "updated": "2026-12-25 11:24",
  "public": 36,
- "lines": 1093253,
+ "lines": 1097462,
  "languages": [
   [
    "Python",
-   23451362
+   23598696
   ],
   [
    "JavaScript",
@@ -110,7 +110,7 @@
  ],
  "stars": 98,
  "forks": 8,
- "downloads": 9248,
+ "downloads": 9262,
  "views": 29595,
  "visitors": 13778,
  "clones": 14358,
@@ -696,7 +696,7 @@
   "yandex-music-downloader": {
    "stars": 78,
    "language": "JavaScript",
-   "downloads": 9189
+   "downloads": 9203
   }
  }
 }

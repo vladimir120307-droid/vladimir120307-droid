@@ -40,7 +40,7 @@
 <p>
 <picture>
   <source media="(max-width: 640px)" srcset="img/panels/counters-s.svg">
-  <img src="img/panels/counters.svg" width="100%" align="top" alt="500K+ projects. On GitHub: 36 public repos, about 1.1M lines of code, 26 languages, 98 stars, 9.2k release downloads, 29.6k repository views, 14.4k clones">
+  <img src="img/panels/counters.svg" width="100%" align="top" alt="500K+ projects. On GitHub: 36 public repos, about 1.1M lines of code, 26 languages, 98 stars, 9.3k release downloads, 29.6k repository views, 14.4k clones">
 </picture>
 </p>
 
@@ -958,7 +958,7 @@ Collected every day across my public repositories: views, clones, release downlo
 | [`mimic`](https://github.com/vladimir120307-droid/mimic) | 21 | 17 |
 | [`glaz-dyavola`](https://github.com/vladimir120307-droid/glaz-dyavola) | 18 | 1 |
 
-<sub>The same daily job writes this table. Unique visitors are counted per day. Updated 2026-12-25 09:51 UTC.</sub>
+<sub>The same daily job writes this table. Unique visitors are counted per day. Updated 2026-12-25 11:24 UTC.</sub>
 
 </details>
 <!-- STATS:END -->
