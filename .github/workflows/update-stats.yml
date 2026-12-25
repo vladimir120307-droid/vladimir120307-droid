@@ -8,7 +8,7 @@ on:
   push:
     branches: [master, main]
     paths:
-      - "scripts/update_stats.py"
+      - "scripts/**"
       - ".github/workflows/update-stats.yml"
 
 permissions:
@@ -38,11 +38,14 @@ jobs:
           GH_USER: ${{ github.repository_owner }}
         run: python scripts/update_stats.py
 
+      - name: Redraw the panels
+        run: python scripts/draw.py
+
       - name: Commit & push if changed
         run: |
           git config user.name  "stats-bot"
           git config user.email "stats-bot@users.noreply.github.com"
-          git add README.md data/traffic_history.json
+          git add README.md data img/panels
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else

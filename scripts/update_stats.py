@@ -1,57 +1,53 @@
 #!/usr/bin/env python3
 """
-Aggregate traffic / clones / release downloads / stars across every repo
-owned by the authenticated user. Persists daily history (GitHub Traffic API
-only keeps 14 days), then renders a stats block into README.md between
-<!-- STATS:START --> and <!-- STATS:END --> markers.
+Daily numbers for the profile page.
 
-Run locally:  GH_TOKEN=<pat> python scripts/update_stats.py
+Collects languages, traffic, stars, release downloads, contributions and commit
+times across every repository I own, keeps the history GitHub throws away after
+14 days, and refreshes the generated blocks of README.md. Only totals are saved
+for private repositories, never their names.
+
+Run locally:  GH_TOKEN=<token> python scripts/update_stats.py
+Then:         python scripts/draw.py
 """
 from __future__ import annotations
 
 import json
 import os
+import re
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 HISTORY_FILE = ROOT / "data" / "traffic_history.json"
+PROFILE_FILE = ROOT / "data" / "profile.json"
 README_FILE = ROOT / "README.md"
 USER = os.environ.get("GH_USER", "vladimir120307-droid")
+NAMES = {"cyber_lord", "vladimir120307-droid"}
 TOKEN = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
-START_MARK = "<!-- STATS:START -->"
-END_MARK = "<!-- STATS:END -->"
-COUNTERS_START = "<!-- COUNTERS:START -->"
-COUNTERS_END = "<!-- COUNTERS:END -->"
+UTC_OFFSET = 5
 API = "https://api.github.com"
 
-# Empirical avg bytes per line of code for popular languages.
-# Used to convert GitHub /languages (which returns byte counts) into ~LOC.
-LANG_BPL = {
-    "Python": 35, "JavaScript": 30, "TypeScript": 32, "Rust": 35,
-    "Go": 30, "C": 28, "C++": 30, "Java": 35, "Dart": 32, "C#": 35,
-    "HTML": 50, "CSS": 35, "SCSS": 35, "Shell": 28, "Ruby": 28,
-    "PHP": 35, "Swift": 35, "Kotlin": 35, "Vue": 35, "Svelte": 35,
-    "YAML": 30, "JSON": 50, "Markdown": 60, "Dockerfile": 30,
-    "Makefile": 30, "Solidity": 35, "Lua": 28, "PowerShell": 35,
+# Average bytes per line, used to turn GitHub's byte counts into rough line counts.
+BYTES_PER_LINE = {
+    "Python": 35, "JavaScript": 30, "TypeScript": 32, "Rust": 35, "Go": 30, "C": 28, "C++": 30, "Java": 35,
+    "Dart": 32, "C#": 35, "HTML": 50, "CSS": 35, "SCSS": 35, "Shell": 28, "Ruby": 28, "PHP": 35, "Swift": 35,
+    "Kotlin": 35, "Vue": 35, "Svelte": 35, "Dockerfile": 30, "Makefile": 30, "Solidity": 35, "Lua": 28,
+    "PowerShell": 35,
 }
-DEFAULT_BPL = 33
-
-if not TOKEN:
-    print("ERROR: GH_TOKEN / GITHUB_TOKEN env var required", file=sys.stderr)
-    sys.exit(1)
 
 
-def api(path: str, params: dict | None = None) -> object:
-    url = f"{API}{path}"
-    if params:
-        url += "?" + urllib.parse.urlencode(params)
+def call(url: str, body: dict | None = None) -> object:
     req = urllib.request.Request(
         url,
+        data=json.dumps(body).encode() if body else None,
         headers={
             "Authorization": f"Bearer {TOKEN}",
             "Accept": "application/vnd.github+json",
@@ -59,257 +55,173 @@ def api(path: str, params: dict | None = None) -> object:
             "User-Agent": "profile-stats-bot",
         },
     )
-    try:
-        with urllib.request.urlopen(req, timeout=30) as r:
-            return json.loads(r.read())
-    except urllib.error.HTTPError as e:
-        if e.code in (403, 404):
-            return None
-        raise
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(req, timeout=40) as r:
+                return json.loads(r.read())
+        except urllib.error.HTTPError as e:
+            if e.code in (403, 404, 409):
+                return None
+            if e.code < 500 or attempt == 3:
+                raise
+        except urllib.error.URLError:
+            if attempt == 3:
+                raise
+        time.sleep(2 ** attempt)
+    return None
 
 
-def list_repos() -> list[dict]:
-    repos, page = [], 1
-    while True:
-        chunk = api(
-            "/user/repos",
-            {"per_page": 100, "page": page, "affiliation": "owner"},
-        )
+def api(path: str, **params) -> object:
+    return call(API + path + ("?" + urllib.parse.urlencode(params) if params else ""))
+
+
+def pages(path: str, limit: int = 10, **params) -> list:
+    out = []
+    for page in range(1, limit + 1):
+        chunk = api(path, per_page=100, page=page, **params)
         if not chunk:
             break
-        repos.extend(chunk)
+        out += chunk
         if len(chunk) < 100:
             break
-        page += 1
-    return [r for r in repos if not r.get("fork") and not r.get("archived")]
+    return out
 
 
-def merge_traffic(history: dict, repo_name: str, kind: str, payload: dict | None):
-    """Merge fresh 14-day traffic into history (keyed by ISO date)."""
-    if not payload:
-        return
-    bucket = history.setdefault(repo_name, {}).setdefault(kind, {})
-    rows_key = "views" if kind == "views" else "clones"
-    for row in payload.get(rows_key, []):
-        ts = row["timestamp"][:10]
-        bucket[ts] = {"count": row.get("count", 0), "uniques": row.get("uniques", 0)}
+def mine(commit: dict) -> bool:
+    login = ((commit.get("author") or {}).get("login") or "").lower()
+    name = (commit["commit"]["author"].get("name") or "").lower()
+    return login in NAMES or name in NAMES
 
 
-def sum_kind(history: dict, kind: str, days: int | None = None) -> tuple[int, int]:
-    total, uniq = 0, 0
-    cutoff = None
-    if days is not None:
-        import datetime as _dt
-        cutoff = (_dt.datetime.now(timezone.utc) - _dt.timedelta(days=days)).date().isoformat()
-    for _, kinds in history.items():
-        for date, row in kinds.get(kind, {}).items():
-            if cutoff and date < cutoff:
-                continue
-            total += row.get("count", 0)
-            uniq += row.get("uniques", 0)
-    return total, uniq
+def facts(repo: dict) -> dict:
+    base = f"/repos/{repo['full_name']}"
+    f = {
+        "repo": repo,
+        "languages": api(base + "/languages") or {},
+        "times": [c["commit"]["author"]["date"] for c in pages(base + "/commits", 6) if mine(c)],
+        "views": None, "clones": None, "downloads": 0,
+    }
+    if not repo["private"]:
+        f["views"] = api(base + "/traffic/views")
+        f["clones"] = api(base + "/traffic/clones")
+        f["downloads"] = sum(a["download_count"] for r in pages(base + "/releases", 3) for a in r.get("assets", []))
+    return f
 
 
-def fmt(n: int) -> str:
-    if n >= 1_000_000:
-        return f"{n/1_000_000:.1f}M"
-    if n >= 1_000:
-        return f"{n/1_000:.1f}k"
-    return str(n)
+def calendar() -> dict[str, int]:
+    q = "query($u:String!){user(login:$u){contributionsCollection{contributionCalendar{weeks{contributionDays{date contributionCount}}}}}}"
+    r = call(API + "/graphql", {"query": q, "variables": {"u": USER}}) or {}
+    user = (r.get("data") or {}).get("user")
+    if not user:
+        return {}
+    weeks = user["contributionsCollection"]["contributionCalendar"]["weeks"]
+    return {d["date"]: d["contributionCount"] for w in weeks for d in w["contributionDays"]}
 
 
-def shield(label: str, value: str, color: str, logo: str | None = None) -> str:
-    # shields.io: '-' splits the segments, so a literal dash must be '--';
-    # '_' renders as a space, so a literal underscore must be '__'.
-    def esc(s: str) -> str:
-        return urllib.parse.quote(s.replace("_", "__").replace("-", "--"), safe="")
-    url = (
-        f"https://img.shields.io/badge/{esc(label)}-{esc(value)}-{color}"
-        f"?style=for-the-badge&labelColor=0d1117"
-    )
-    if logo:
-        url += f"&logo={logo}&logoColor=white"
-    return f'<img src="{url}" alt="{label}: {value}" />'
+def add_traffic(history: dict, repo: str, kind: str, payload: dict | None) -> None:
+    if payload:
+        bucket = history.setdefault(repo, {}).setdefault(kind, {})
+        for row in payload.get(kind, []):
+            bucket[row["timestamp"][:10]] = {"count": row.get("count", 0), "uniques": row.get("uniques", 0)}
+
+
+def total(history: dict, kind: str, days: int | None = None) -> tuple[int, int]:
+    since = (date.today() - timedelta(days=days)).isoformat() if days else ""
+    rows = [v for kinds in history.values() for d, v in kinds.get(kind, {}).items() if d >= since]
+    return sum(r["count"] for r in rows), sum(r["uniques"] for r in rows)
+
+
+def short(n: int) -> str:
+    return f"{n / 1e6:.1f}M" if n >= 1e6 else f"{n / 1e3:.1f}k" if n >= 1e3 else str(n)
+
+
+def block(text: str, name: str, body: str) -> str:
+    a, b = f"<!-- {name}:START -->", f"<!-- {name}:END -->"
+    if a not in text or b not in text:
+        return text
+    return text.partition(a)[0] + f"{a}\n{body}\n{b}" + text.partition(b)[2]
 
 
 def main() -> None:
-    history = {}
-    if HISTORY_FILE.exists():
-        history = json.loads(HISTORY_FILE.read_text(encoding="utf-8"))
+    if not TOKEN:
+        sys.exit("GH_TOKEN or GITHUB_TOKEN is required")
+    history = json.loads(HISTORY_FILE.read_text(encoding="utf-8")) if HISTORY_FILE.exists() else {}
+    old = json.loads(PROFILE_FILE.read_text(encoding="utf-8")) if PROFILE_FILE.exists() else {}
 
-    all_repos = list_repos()
-    public_repos = [r for r in all_repos if not r.get("private")]
-    print(
-        f"Found {len(all_repos)} non-fork, non-archived repos owned by {USER} "
-        f"({len(public_repos)} public)"
-    )
+    repos = [r for r in pages("/user/repos", affiliation="owner") if not r["fork"] and not r["archived"]]
+    if not repos:
+        repos = [r for r in pages(f"/users/{USER}/repos") if not r["fork"] and not r["archived"]]
+    with ThreadPoolExecutor(8) as ex:
+        rows = list(ex.map(facts, repos))
+    public = [f for f in rows if not f["repo"]["private"]]
+    sees_private = len(public) < len(rows)
 
-    total_stars = 0
-    total_forks = 0
-    total_release_dl = 0
-    total_bytes = 0
-    total_loc = 0
-    lang_bytes: dict[str, int] = {}
-    per_repo_views_14d: list[tuple[str, int, int]] = []  # name, count, uniques
+    for f in public:
+        for kind in ("views", "clones"):
+            add_traffic(history, f["repo"]["full_name"], kind, f[kind])
+    HISTORY_FILE.write_text(json.dumps(history, indent=2, sort_keys=True, ensure_ascii=False), encoding="utf-8", newline="\n")
 
-    for repo in all_repos:
-        owner = repo["owner"]["login"]
-        name = repo["name"]
-        full = f"{owner}/{name}"
-        is_public = not repo.get("private")
-        total_stars += repo.get("stargazers_count", 0)
-        total_forks += repo.get("forks_count", 0)
+    size, used = Counter(), Counter()
+    for f in rows:
+        size.update(f["languages"])
+        used.update(f["languages"].keys())
+    hours, weekdays = [0] * 24, [0] * 7
+    for f in rows:
+        for t in f["times"]:
+            d = datetime.fromisoformat(t.replace("Z", "+00:00")) + timedelta(hours=UTC_OFFSET)
+            hours[d.hour] += 1
+            weekdays[d.weekday()] += 1
 
-        langs = api(f"/repos/{full}/languages") or {}
-        for lang, b in langs.items():
-            lang_bytes[lang] = lang_bytes.get(lang, 0) + b
-            total_bytes += b
-            total_loc += round(b / LANG_BPL.get(lang, DEFAULT_BPL))
+    first = (date.today() - timedelta(days=370)).isoformat()
+    days = {d: n for d, n in (old.get("days") or {}).items() if d >= first}
+    for d, n in calendar().items():
+        days[d] = max(n, days.get(d, 0))
 
-        if not is_public:
-            print(f"  {full}: stars={repo.get('stargazers_count',0)} [private]")
-            continue
+    views, clones = total(history, "views"), total(history, "clones")
+    p = {
+        "updated": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M"),
+        "repos": len(rows), "public": len(public),
+        "lines": sum(round(b / BYTES_PER_LINE.get(k, 33)) for k, b in size.items()),
+        "languages": [[k, b, used[k]] for k, b in size.most_common()],
+        "stars": sum(f["repo"]["stargazers_count"] for f in rows),
+        "forks": sum(f["repo"]["forks_count"] for f in rows),
+        "downloads": sum(f["downloads"] for f in public),
+        "views": views[0], "visitors": views[1], "clones": clones[0], "cloners": clones[1],
+        "hours": hours, "weekdays": weekdays,
+        "days": dict(sorted(days.items())),
+        "projects": {
+            f["repo"]["name"]: {"stars": f["repo"]["stargazers_count"], "language": f["repo"]["language"], "downloads": f["downloads"]}
+            for f in sorted(public, key=lambda f: f["repo"]["name"].lower())
+        },
+    }
+    if old and not sees_private:  # a token without access to private repositories must not shrink the totals
+        for k in ("repos", "lines", "languages", "hours", "weekdays"):
+            p[k] = old[k]
+    PROFILE_FILE.write_text(json.dumps(p, indent=1, ensure_ascii=False), encoding="utf-8", newline="\n")
 
-        views = api(f"/repos/{full}/traffic/views")
-        clones = api(f"/repos/{full}/traffic/clones")
-        merge_traffic(history, full, "views", views)
-        merge_traffic(history, full, "clones", clones)
-
-        if views and views.get("views"):
-            v_count = sum(r["count"] for r in views["views"])
-            v_uniq = sum(r["uniques"] for r in views["views"])
-            if v_count:
-                per_repo_views_14d.append((full, v_count, v_uniq))
-
-        releases = api(f"/repos/{full}/releases", {"per_page": 100}) or []
-        for rel in releases:
-            for asset in rel.get("assets", []):
-                total_release_dl += asset.get("download_count", 0)
-
-        print(f"  {full}: stars={repo.get('stargazers_count',0)}")
-
-    HISTORY_FILE.parent.mkdir(parents=True, exist_ok=True)
-    HISTORY_FILE.write_text(
-        json.dumps(history, indent=2, sort_keys=True, ensure_ascii=False),
-        encoding="utf-8",
-    )
-
-    v_all, vu_all = sum_kind(history, "views")
-    c_all, cu_all = sum_kind(history, "clones")
-    v_14, vu_14 = sum_kind(history, "views", days=14)
-    c_14, cu_14 = sum_kind(history, "clones", days=14)
-
-    per_repo_views_14d.sort(key=lambda r: r[1], reverse=True)
-    top5 = per_repo_views_14d[:5]
-
-    now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-
-    lines = []
-    lines.append("")
-    lines.append('<div align="center">')
-    lines.append("")
-    lines.append("### 📡 Live cross-repo telemetry")
-    lines.append("")
-    lines.append("<p>")
-    lines.append("  " + shield("👁️ Views All-time", fmt(v_all), "7c3aed"))
-    lines.append("  " + shield("🧬 Unique Visitors", fmt(vu_all), "a855f7"))
-    lines.append("  " + shield("📥 Clones All-time", fmt(c_all), "3b82f6"))
-    lines.append("  " + shield("👤 Unique Cloners", fmt(cu_all), "0ea5e9"))
-    lines.append("</p>")
-    lines.append("<p>")
-    lines.append("  " + shield("🚀 Release Downloads", fmt(total_release_dl), "10b981"))
-    lines.append("  " + shield("⭐ Total Stars", fmt(total_stars), "f59e0b"))
-    lines.append("  " + shield("🍴 Total Forks", fmt(total_forks), "ef4444"))
-    lines.append("  " + shield("📦 Public Repos", str(len(public_repos)), "8b5cf6"))
-    lines.append("</p>")
-    lines.append("")
-    lines.append("<table>")
-    lines.append("<tr>")
-    lines.append("<th align='center'>Window</th>")
-    lines.append("<th align='center'>👁️ Views</th>")
-    lines.append("<th align='center'>🧬 Unique</th>")
-    lines.append("<th align='center'>📥 Clones</th>")
-    lines.append("<th align='center'>👤 Unique</th>")
-    lines.append("</tr>")
-    lines.append(
-        f"<tr><td align='center'><b>Last 14 days</b></td>"
-        f"<td align='center'>{v_14:,}</td><td align='center'>{vu_14:,}</td>"
-        f"<td align='center'>{c_14:,}</td><td align='center'>{cu_14:,}</td></tr>"
-    )
-    lines.append(
-        f"<tr><td align='center'><b>All-time*</b></td>"
-        f"<td align='center'>{v_all:,}</td><td align='center'>{vu_all:,}</td>"
-        f"<td align='center'>{c_all:,}</td><td align='center'>{cu_all:,}</td></tr>"
-    )
-    lines.append("</table>")
-    lines.append("")
-    if top5:
-        lines.append("<details>")
-        lines.append("<summary><b>🔥 Top 5 repos by views (last 14 days)</b></summary>")
-        lines.append("")
-        lines.append("| # | Repository | Views | Unique |")
-        lines.append("|---|---|---:|---:|")
-        for i, (full, c, u) in enumerate(top5, 1):
-            lines.append(
-                f"| {i} | [`{full}`](https://github.com/{full}) | {c:,} | {u:,} |"
-            )
-        lines.append("")
-        lines.append("</details>")
-        lines.append("")
-    lines.append(
-        f"<sub>* All-time counters start from the day this tracker first ran. "
-        f"GitHub Traffic API only exposes a rolling 14-day window — earlier numbers "
-        f"are accumulated locally in <code>data/traffic_history.json</code>.<br>"
-        f"⏱️ Last updated: <b>{now}</b> · refreshed daily via GitHub Actions</sub>"
-    )
-    lines.append("")
-    lines.append("</div>")
-    lines.append("")
-
-    block = "\n".join(lines)
-
-    # Counters block — small badges shown in the header area
-    top_lang = max(lang_bytes.items(), key=lambda kv: kv[1])[0] if lang_bytes else "Polyglot"
-    counters_lines = [
-        '<p align="center">',
-        "  " + shield("📦 Projects on GitHub", str(len(all_repos)), "7c3aed"),
-        "  " + shield("💾 Code on GitHub", f"{fmt(total_loc)}+ lines", "1a1b4b"),
-        "  " + shield("🗣️ Languages", str(len(lang_bytes)), "4c1d95"),
-        "  " + shield(f"🥇 Top Lang", top_lang, "a855f7"),
-        "</p>",
-        '<p align="center"><sub>Counted across <b>all</b> my non-fork repos on GitHub — public + private — via the <code>/languages</code> API.</sub></p>',
+    recent = {k: total(history, k, 14) for k in ("views", "clones")}
+    since = min(d for kinds in history.values() for d in kinds.get("views", {}))
+    top = sorted(((sum(r["count"] for r in f["views"]["views"]), sum(r["uniques"] for r in f["views"]["views"]), f["repo"]["name"])
+                  for f in public if f["views"] and f["views"].get("views")), reverse=True)[:5]
+    table = [
+        "<details>", "<summary><b>The same numbers as a table</b></summary>", "",
+        "| Window | Views | Unique | Clones | Unique cloners |", "|---|---:|---:|---:|---:|",
+        f"| Last 14 days | {recent['views'][0]:,} | {recent['views'][1]:,} | {recent['clones'][0]:,} | {recent['clones'][1]:,} |",
+        f"| Since {since} | {views[0]:,} | {views[1]:,} | {clones[0]:,} | {clones[1]:,} |", "",
+        "| Most viewed, last 14 days | Views | Unique |", "|---|---:|---:|",
+        *[f"| [`{n}`](https://github.com/{USER}/{n}) | {c:,} | {u:,} |" for c, u, n in top if c], "",
+        f"<sub>GitHub keeps traffic for 14 days only, so a daily job adds it up in <a href=\"data/traffic_history.json\"><code>data/traffic_history.json</code></a>. Unique visitors are counted per day. Updated {p['updated']} UTC.</sub>", "",
+        "</details>",
     ]
-    counters_block = "\n".join(counters_lines)
-
-    readme = README_FILE.read_text(encoding="utf-8")
-
-    def replace_between(text: str, start: str, end: str, body: str) -> str:
-        if start in text and end in text:
-            before, _, rest = text.partition(start)
-            _, _, after = rest.partition(end)
-            return f"{before}{start}\n{body}\n{end}{after}"
-        return text
-
-    new = readme
-    if START_MARK in new and END_MARK in new:
-        new = replace_between(new, START_MARK, END_MARK, block)
-    else:
-        new = (
-            f"{new.rstrip()}\n\n---\n\n## 📊 Live Repository Statistics\n\n"
-            f"{START_MARK}\n{block}\n{END_MARK}\n"
-        )
-    new = replace_between(new, COUNTERS_START, COUNTERS_END, counters_block)
-
-    if new != readme:
-        README_FILE.write_text(new, encoding="utf-8")
-        print("README updated")
-    else:
-        print("README unchanged")
-
-    print(
-        f"Counters: projects={len(all_repos)}, LOC~{total_loc:,} "
-        f"({total_bytes/1024/1024:.1f} MiB), languages={len(lang_bytes)}, top={top_lang}"
-    )
+    alt = (f"{p['repos']} projects on GitHub, about {short(p['lines'])} lines of code, {len(p['languages'])} languages, {p['stars']} stars, "
+           f"{short(p['downloads'])} release downloads, {short(p['views'])} repository views, {short(p['clones'])} clones")
+    text = README_FILE.read_text(encoding="utf-8")
+    new = block(text, "STATS", "\n".join(table))
+    new = re.sub(r'(src="img/panels/counters\.svg"[^>]*? alt=")[^"]*', lambda m: m.group(1) + alt, new)
+    if new != text:
+        README_FILE.write_text(new, encoding="utf-8", newline="\n")
+    print(f"{p['repos']} repositories ({p['public']} public), {short(p['lines'])} lines, {len(p['languages'])} languages, "
+          f"{p['stars']} stars, {sum(p['days'].values())} contributions, {sum(hours)} commits by hour")
 
 
 if __name__ == "__main__":
