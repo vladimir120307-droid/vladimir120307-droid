@@ -42,7 +42,7 @@
 <p>
 <picture>
   <source media="(max-width: 640px)" srcset="img/panels/counters-s.svg">
-  <img src="img/panels/counters.svg" width="100%" align="top" alt="500K+ projects. Below: live numbers from GitHub">
+  <img src="img/panels/counters.svg" width="100%" align="top" alt="500K+ projects. On GitHub: 36 public repos, about 1.1M lines of code, 26 languages, 98 stars, 9.3k release downloads, 29.6k repository views, 14.4k clones">
 </picture>
 </p>
 
@@ -949,18 +949,18 @@ Collected every day across my public repositories: views, clones, release downlo
 
 | Window | Views | Unique | Clones | Unique cloners |
 |---|---:|---:|---:|---:|
-| Last 14 days | 4,037 | 1,950 | 735 | 519 |
-| Since 2026-05-16 | 29,595 | 13,778 | 14,358 | 6,412 |
+| Last 14 days | 4,043 | 1,956 | 820 | 582 |
+| Since 2026-05-16 | 29,601 | 13,784 | 14,443 | 6,475 |
 
 | Most viewed, last 14 days | Views | Unique |
 |---|---:|---:|
 | [`yandex-music-downloader`](https://github.com/vladimir120307-droid/yandex-music-downloader) | 3,821 | 1,864 |
-| [`epson-l3250-reset`](https://github.com/vladimir120307-droid/epson-l3250-reset) | 79 | 40 |
-| [`joker`](https://github.com/vladimir120307-droid/joker) | 64 | 19 |
-| [`mimic`](https://github.com/vladimir120307-droid/mimic) | 21 | 17 |
+| [`epson-l3250-reset`](https://github.com/vladimir120307-droid/epson-l3250-reset) | 74 | 37 |
+| [`joker`](https://github.com/vladimir120307-droid/joker) | 61 | 17 |
+| [`mimic`](https://github.com/vladimir120307-droid/mimic) | 20 | 16 |
 | [`glaz-dyavola`](https://github.com/vladimir120307-droid/glaz-dyavola) | 18 | 1 |
 
-<sub>The same daily job writes this table. Unique visitors are counted per day. Updated 2026-12-25 11:24 UTC.</sub>
+<sub>The same daily job writes this table. Unique visitors are counted per day. Updated 2026-12-25 13:28 UTC.</sub>
 
 </details>
 <!-- STATS:END -->
