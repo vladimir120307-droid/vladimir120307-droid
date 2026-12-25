@@ -576,6 +576,7 @@ Order books, risk checks, copy trading and backtests that try hard not to lie. L
 | `meltdown_steps` 🔒 | Dart / Flutter | Step tracking with Health Connect |
 | `qt-system-monitor` 🔒 | C++ / Qt6 | Cross-platform system monitor with charts |
 | `driver-updater` 🔒 | C# / WPF | Windows driver updater with WMI scanning |
+| `room-tune-engine` | TypeScript | Browser-based room acoustic measurement and PEQ |
 
 #### 🔧 Embedded, Vision & CAD
 | Project | Stack | Description |
