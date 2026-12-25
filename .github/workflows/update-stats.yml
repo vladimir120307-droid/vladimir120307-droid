@@ -8,7 +8,6 @@ on:
   push:
     branches: [master, main]
     paths:
-      - "scripts/**"
       - ".github/workflows/update-stats.yml"
 
 permissions:
@@ -26,20 +25,29 @@ jobs:
         with:
           fetch-depth: 1
 
+      - name: Get the code
+        id: code
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/profile-code
+          # STATS_TOKEN — PAT с правом `repo` (код, traffic, приватные репо).
+          token: ${{ secrets.STATS_TOKEN }}
+          path: scripts
+          persist-credentials: false
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
       - name: Aggregate stats across all repos
         env:
-          # STATS_TOKEN — PAT с правом `repo` (для traffic + приватных репо).
-          # Если не задан — fallback на GITHUB_TOKEN (увидит только текущий репо).
-          GH_TOKEN: ${{ secrets.STATS_TOKEN || secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.STATS_TOKEN }}
           GH_USER: ${{ github.repository_owner }}
         run: python scripts/update_stats.py
 
       - name: Redraw the panels
-        if: ${{ !cancelled() }}  # the traffic collected above is saved even if a drawing fails
+        # the traffic collected above is saved even if a drawing fails
+        if: ${{ !cancelled() && steps.code.outcome == 'success' }}
         run: python scripts/draw.py
 
       - name: Commit & push if changed

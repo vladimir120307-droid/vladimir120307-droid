@@ -9,7 +9,7 @@ It is not a template.
 
    I keep every right the law gives me in the films (img/film, img/demo), the
    drawings (img/panels), the design and the texts of the page (README.md) and
-   the code that draws it (scripts).
+   every version of the code that draws it.
 
 
 2. You are welcome to
@@ -38,9 +38,9 @@ It is not a template.
      https://creativecommons.org/licenses/by/4.0/. I changed the paint, the
      glass and the light and rendered my own films from them. Nothing in this
      file limits what CC BY 4.0 lets you do with their models.
-   - The letters in the drawings, and scripts/panels/glyphs.json, come from the
-     Geist fonts and stay under the SIL Open Font License 1.1, see
-     scripts/panels/OFL.txt.
+   - The letters in the drawings come from the Geist fonts by Vercel and
+     basement.studio, https://github.com/vercel/geist-font, which are under the
+     SIL Open Font License 1.1.
    - Technology logos come from Simple Icons, https://simpleicons.org. Logos,
      car names and badges are trademarks of their owners. None of them
      sponsors or endorses this page.
