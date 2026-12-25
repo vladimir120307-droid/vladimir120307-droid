@@ -129,10 +129,10 @@ Give me the thing nobody documented: a firmware image, a closed program, a bus f
 | What I build | With |
 |:--|:--|
 | **Boards**<br>Schematics, PCBs, prototypes, bring-up on the bench | KiCad, soldering iron, scope, logic analyzer |
-| **Firmware**<br>Controllers, sensors, motors, displays, updates over the air, secure boot | C, C++, Rust, Assembly, ESP-IDF, STM32, RP2040, FreeRTOS, Zephyr |
+| **Firmware**<br>Controllers, sensors, motors, displays, updates over the air, secure boot, bootloaders that survive a power cut | C, C++, Rust, Assembly, ESP-IDF, STM32, RP2040, FreeRTOS, Zephyr |
 | **Protocols**<br>Drivers, gateways, decoders, my own binary formats | CAN, UDS, Modbus, MQTT, BLE, LoRaWAN, RS-485, gRPC, WebSocket |
 | **Fast code**<br>Order books, parsers, lock-free queues, anything that has to be instant | Rust, C++20, Go, WebAssembly |
-| **Desktop**<br>Tools, installers, kiosks, screen capture, printer and driver utilities | Qt, WPF, Electron, PySide, PowerShell |
+| **Desktop**<br>Tools, installers, kiosks, screen capture, printer and driver utilities | Qt, WPF, Win32, Electron, PySide, PowerShell |
 | **Mobile**<br>iOS and Android apps, Bluetooth devices, wallets, health data | Flutter, Kotlin, Jetpack Compose, Firebase |
 | **Web**<br>Dashboards, 3D in the browser, charts, landing pages, browser extensions | React, Next.js, TypeScript, Vue, three.js, D3 |
 | **Backend**<br>APIs, billing, accounts, queues, real-time feeds | FastAPI, Django, Node.js, NestJS, .NET, PostgreSQL, Redis, ClickHouse, Kafka |
@@ -235,19 +235,27 @@ An E30 M3 gets by with a couple of control units. A new M4 carries dozens. Eithe
 </picture>
 </p>
 
-These four run right in your browser. Nothing to install, and your files stay on your computer.
+These eight run right in your browser. Nothing to install, and your files stay on your computer.
 
 <p align="center">
+  <a href="https://vladimir120307-droid.github.io/wind-tunnel/?body=van"><img src="img/demo/wind-tunnel.webp" width="415" alt="wind-tunnel: Smoke streams around a car, a van and a cyclist, with the drag in newtons"></a>
+  <a href="https://vladimir120307-droid.github.io/shelf-configurator/"><img src="img/demo/shelf-configurator.webp" width="415" alt="shelf-configurator: A shelf is pulled wider in 3D and the price follows, then come its parts and the cutting plan"></a>
   <a href="https://vladimir120307-droid.github.io/boardcase/"><img src="img/demo/boardcase.webp" width="415" alt="boardcase: A circuit board going into a 3D-printable case"></a>
+  <a href="https://vladimir120307-droid.github.io/powercut-boot/"><img src="img/demo/powercut-boot.webp" width="415" alt="powercut-boot: An update is cut off by pulling the plug and carries on once the power is back"></a>
   <a href="https://vladimir120307-droid.github.io/can-log-explorer/"><img src="img/demo/can-log-explorer.webp" width="415" alt="can-log-explorer: Signals from a CAN log on a time axis"></a>
   <a href="https://vladimir120307-droid.github.io/edger-vision/"><img src="img/demo/edger-vision.webp" width="415" alt="edger-vision: A sawn board from above with the planned cuts"></a>
   <a href="https://vladimir120307-droid.github.io/esp32-firmware-audit/"><img src="img/demo/esp32-firmware-audit.webp" width="415" alt="esp32-firmware-audit: The report on an ESP32 firmware image"></a>
+  <a href="https://vladimir120307-droid.github.io/rls-audit/"><img src="img/demo/rls-audit.webp" width="415" alt="rls-audit: One customer of an app tries every door to another's data, and one mistake opens three of them"></a>
 </p>
 
+- **[wind-tunnel](https://vladimir120307-droid.github.io/wind-tunnel/?body=van)** ([code](https://github.com/vladimir120307-droid/wind-tunnel)): drop an STL, OBJ or 3MF in, watch the smoke, read the drag in newtons. For a round plate and a cube facing the wind, the drag is within 2% of the textbook. For a sleek car it's far too high. Needs WebGPU: a current Chrome, Edge or Safari, or Firefox on Windows and Mac. *TypeScript, WebGPU, lattice Boltzmann.*
+- **[shelf-configurator](https://vladimir120307-droid.github.io/shelf-configurator/)** ([code](https://github.com/vladimir120307-droid/shelf-configurator)): pull a shelf to size in 3D, and the price, the cut list and the DXF files for the CNC machine follow. It adds an upright before the boards sag. The prices are made up, and nobody has built a shelf from the files yet. *TypeScript, three.js, 160 KB of script.*
 - **[boardcase](https://vladimir120307-droid.github.io/boardcase/)** ([code](https://github.com/vladimir120307-droid/boardcase)): drop a KiCad board in and get a printable case that fits it. 45 of 48 public boards pass every check in software. *TypeScript, three.js, Manifold in WebAssembly.*
+- **[powercut-boot](https://vladimir120307-droid.github.io/powercut-boot/)** ([code](https://github.com/vladimir120307-droid/powercut-boot)): send a firmware update, pull the plug during the installation, plug it back in and watch the update carry on. The test visits 40,000 states with power cuts, and a whole version starts in every one. No real board has run it yet. *C11 compiled to WebAssembly, Ed25519.*
 - **[can-log-explorer](https://vladimir120307-droid.github.io/can-log-explorer/)** ([code](https://github.com/vladimir120307-droid/can-log-explorer)): opens BLF, ASC, TRC, candump and CSV logs and decodes them with a DBC. 94,585 signal values checked, all matching python-can and cantools. *Rust compiled to WebAssembly, React.*
 - **[edger-vision](https://vladimir120307-droid.github.io/edger-vision/)** ([code](https://github.com/vladimir120307-droid/edger-vision)): finds the edges of a sawn board, picks the cuts worth the most and tells the PLC. Tested on simulated pictures. *Python, OpenCV, Modbus TCP.*
 - **[esp32-firmware-audit](https://vladimir120307-droid.github.io/esp32-firmware-audit/)** ([code](https://github.com/vladimir120307-droid/esp32-firmware-audit)): lists what an EN 18031 or Cyber Resilience Act assessment would flag. 29 checks, each with a fix. *Python, SBOM in CycloneDX, findings in SARIF.*
+- **[rls-audit](https://vladimir120307-droid.github.io/rls-audit/)** ([code](https://github.com/vladimir120307-droid/rls-audit)): paste the SQL of a Supabase project, and one made-up customer tries to read, change, delete and add to another's data. Every leak comes with its cause, the file and the line. *TypeScript, Postgres in WebAssembly, also a command-line tool and a GitHub Action.*
 
 There's also a [gallery of screens turned into code](https://vladimir120307-droid.github.io/mimic/) by [`mimic`](https://github.com/vladimir120307-droid/mimic).
 
@@ -339,7 +347,8 @@ There's also a [gallery of screens turned into code](https://vladimir120307-droi
 - **Sensors / actuators**: IMU, GNSS, BME, DHT, motor drivers, stepper, servo, ADC/DAC
 - **Fleets on customers' WiFi**: signed uploads, buffering in flash, a key per device and a way to revoke it
 - **Firmware audit**: unsigned updates, readable passwords, private keys, open debug ports, known ESP-IDF vulnerabilities
-- **See it**: [`esp32-fleet-telemetry`](https://github.com/vladimir120307-droid/esp32-fleet-telemetry) · [`esp32-firmware-audit`](https://github.com/vladimir120307-droid/esp32-firmware-audit)
+- **Bootloaders**: two slots, signed updates, three trial starts for a new version, an installation that carries on after a power cut
+- **See it**: [`esp32-fleet-telemetry`](https://github.com/vladimir120307-droid/esp32-fleet-telemetry) · [`esp32-firmware-audit`](https://github.com/vladimir120307-droid/esp32-firmware-audit) · [`powercut-boot`](https://github.com/vladimir120307-droid/powercut-boot)
 
 </td></tr></table>
 <br clear="all">
@@ -435,7 +444,8 @@ There's also a [gallery of screens turned into code](https://vladimir120307-droi
 - **Ready to print**: closed meshes, no overlaps, halves that slide onto the board, laid out to print without support
 - **Inspection**: scan-to-CAD alignment by point pairs and ICP, deviation heat maps, a C++ plugin for CloudCompare
 - **In Python**: trimesh · manifold3d · Shapely
-- **See it**: [`boardcase`](https://github.com/vladimir120307-droid/boardcase) · `DeviationHeatMapPlugin` <img src="img/panels/lock.svg" height="13" alt="private">
+- **Made to measure**: a shelf pulled to size in 3D, with its price, cut list and a DXF file for every sheet
+- **See it**: [`boardcase`](https://github.com/vladimir120307-droid/boardcase) · [`shelf-configurator`](https://github.com/vladimir120307-droid/shelf-configurator) · `DeviationHeatMapPlugin` <img src="img/panels/lock.svg" height="13" alt="private">
 
 </td></tr></table>
 <br clear="all">
@@ -461,8 +471,9 @@ There's also a [gallery of screens turned into code](https://vladimir120307-droi
 - **AppSec**: multi-tenant SaaS · OWASP WSTG and ASVS · CVSS 4.0 · rules of engagement · report and retest
 - **Secrets**: 65+ leak patterns, read-only validators, keys and passwords inside firmware images
 - **Mail**: SPF · DKIM · DMARC · MTA-STS · TLS reporting
-- **Applied crypto**: HMAC-SHA256 · RSA and ECDSA signatures · AES · XTEA
-- **See it**: [`esp32-firmware-audit`](https://github.com/vladimir120307-droid/esp32-firmware-audit) · [`appsec-saas-assessment-kit`](https://github.com/vladimir120307-droid/appsec-saas-assessment-kit) · [`glaz-dyavola`](https://github.com/vladimir120307-droid/glaz-dyavola) · [`email-deliverability-checker`](https://github.com/vladimir120307-droid/email-deliverability-checker)
+- **Applied crypto**: HMAC-SHA256 · RSA, ECDSA and Ed25519 signatures · AES · XTEA
+- **Row level security**: a test customer who tries to reach another's data through every table, view and `security definer` function of a Supabase project
+- **See it**: [`esp32-firmware-audit`](https://github.com/vladimir120307-droid/esp32-firmware-audit) · [`rls-audit`](https://github.com/vladimir120307-droid/rls-audit) · [`appsec-saas-assessment-kit`](https://github.com/vladimir120307-droid/appsec-saas-assessment-kit) · [`glaz-dyavola`](https://github.com/vladimir120307-droid/glaz-dyavola) · [`email-deliverability-checker`](https://github.com/vladimir120307-droid/email-deliverability-checker)
 
 </td></tr></table>
 <br clear="all">
@@ -472,10 +483,11 @@ There's also a [gallery of screens turned into code](https://vladimir120307-droi
 
 - **.NET**: C# · WPF · WebView2 · MVVM Toolkit · WMI
 - **C++ and Qt**: Qt5 · Qt6 · native screen capture
+- **Plain Win32**: Direct2D windows in a single 300 KB exe, nothing to install
 - **Python**: PyQt6 · PySide6 · single-file builds with Nuitka and PyInstaller
 - **Web on the desktop**: Electron · browser extensions on Manifest V3
 - **Scripts & installers**: PowerShell scripts with a GUI · Batch · NSIS
-- **See it**: [`kiosk-launcher`](https://github.com/vladimir120307-droid/kiosk-launcher) · [`epson-l3250-reset`](https://github.com/vladimir120307-droid/epson-l3250-reset) · [`serial-protocol-analyzer`](https://github.com/vladimir120307-droid/serial-protocol-analyzer) · `qt-system-monitor` <img src="img/panels/lock.svg" height="13" alt="private"> · `driver-updater` <img src="img/panels/lock.svg" height="13" alt="private">
+- **See it**: [`usb-bottleneck`](https://github.com/vladimir120307-droid/usb-bottleneck) · [`kiosk-launcher`](https://github.com/vladimir120307-droid/kiosk-launcher) · [`epson-l3250-reset`](https://github.com/vladimir120307-droid/epson-l3250-reset) · [`serial-protocol-analyzer`](https://github.com/vladimir120307-droid/serial-protocol-analyzer) · `qt-system-monitor` <img src="img/panels/lock.svg" height="13" alt="private"> · `driver-updater` <img src="img/panels/lock.svg" height="13" alt="private">
 
 </td></tr></table>
 <table align="left"><tr><td width="416" valign="top">
@@ -513,7 +525,8 @@ There's also a [gallery of screens turned into code](https://vladimir120307-droi
 - **Honest tests**: walk-forward · placebo strategies · survivorship · real costs
 - **Optimization**: cutting plans · dynamic programming · parameter search
 - **Tools**: NumPy · SciPy · SymPy · mpmath · scikit-learn
-- **See it**: [`slot-math-demo`](https://github.com/vladimir120307-droid/slot-math-demo) · [`table-games-math`](https://github.com/vladimir120307-droid/table-games-math) · [`backtest-engine`](https://github.com/vladimir120307-droid/backtest-engine)
+- **Aerodynamics**: a wind tunnel on the graphics card, 1.7 billion cells a second on an RTX 4060 Ti
+- **See it**: [`wind-tunnel`](https://github.com/vladimir120307-droid/wind-tunnel) · [`slot-math-demo`](https://github.com/vladimir120307-droid/slot-math-demo) · [`table-games-math`](https://github.com/vladimir120307-droid/table-games-math) · [`backtest-engine`](https://github.com/vladimir120307-droid/backtest-engine)
 
 </td></tr></table>
 <br clear="all">
@@ -607,7 +620,7 @@ There's also a [gallery of screens turned into code](https://vladimir120307-droi
 
 <picture>
   <source media="(max-width: 640px)" srcset="img/panels/stack-embedded-s.svg">
-  <img src="img/panels/stack-embedded.svg" width="100%" align="top" alt="Embedded and hardware: ESP32, STM32, Arduino, Raspberry Pi, RP2040, AVR, FreeRTOS, Zephyr, ESP-IDF, PlatformIO, KiCad, I2C, SPI, I2S, JTAG, SWD, OTA, Secure boot">
+  <img src="img/panels/stack-embedded.svg" width="100%" align="top" alt="Embedded and hardware: ESP32, STM32, Arduino, Raspberry Pi, RP2040, AVR, FreeRTOS, Zephyr, ESP-IDF, PlatformIO, KiCad, I2C, SPI, I2S, JTAG, SWD, OTA, Secure boot, QEMU">
 </picture>
 
 <picture>
@@ -637,17 +650,17 @@ There's also a [gallery of screens turned into code](https://vladimir120307-droi
 
 <picture>
   <source media="(max-width: 640px)" srcset="img/panels/stack-vision-s.svg">
-  <img src="img/panels/stack-vision.svg" width="100%" align="top" alt="Vision, 3D and CAD: OpenCV, ArUco, three.js, WebGL, Manifold, trimesh, Shapely, CloudCompare, KiCad boards, 3MF, STL, Point clouds, ICP">
+  <img src="img/panels/stack-vision.svg" width="100%" align="top" alt="Vision, 3D and CAD: OpenCV, ArUco, three.js, WebGL, WebGPU, Manifold, trimesh, Shapely, CloudCompare, KiCad boards, 3MF, STL, DXF, Point clouds, ICP">
 </picture>
 
 <picture>
   <source media="(max-width: 640px)" srcset="img/panels/stack-security-s.svg">
-  <img src="img/panels/stack-security.svg" width="100%" align="top" alt="Security and compliance: EN 18031, EU CRA, SBOM CycloneDX, SARIF, OWASP ASVS, CVSS 4.0, HMAC, RSA / ECDSA, AES, SPF, DKIM, DMARC, MTA-STS">
+  <img src="img/panels/stack-security.svg" width="100%" align="top" alt="Security and compliance: EN 18031, EU CRA, SBOM CycloneDX, SARIF, OWASP ASVS, CVSS 4.0, HMAC, RSA / ECDSA, Ed25519, AES, SPF, DKIM, DMARC, MTA-STS, Row level security">
 </picture>
 
 <picture>
   <source media="(max-width: 640px)" srcset="img/panels/stack-apps-s.svg">
-  <img src="img/panels/stack-apps.svg" width="100%" align="top" alt="Desktop and mobile: WPF, WebView2, WMI, Qt6, PySide6, Electron, NSIS, Flutter, Riverpod, BLoC, Android, Compose, Health Connect, Browser extensions">
+  <img src="img/panels/stack-apps.svg" width="100%" align="top" alt="Desktop and mobile: WPF, WebView2, WMI, Win32, Direct2D, Qt6, PySide6, Electron, NSIS, Flutter, Riverpod, BLoC, Android, Compose, Health Connect, Browser extensions">
 </picture>
 
 <picture>
@@ -708,7 +721,7 @@ Cameras, calibration, measurement and the decision that follows, all the way to 
 
 Firmware, signed uploads, a server that keeps each customer's data separate, a dashboard. Then the audit: what EN 18031 and the Cyber Resilience Act will ask about, found in the firmware image itself.
 
-**Stack:** [`esp32-fleet-telemetry`](https://github.com/vladimir120307-droid/esp32-fleet-telemetry) · [`esp32-firmware-audit`](https://github.com/vladimir120307-droid/esp32-firmware-audit) · ESP-IDF · FastAPI
+**Stack:** [`esp32-fleet-telemetry`](https://github.com/vladimir120307-droid/esp32-fleet-telemetry) · [`esp32-firmware-audit`](https://github.com/vladimir120307-droid/esp32-firmware-audit) · [`powercut-boot`](https://github.com/vladimir120307-droid/powercut-boot) · ESP-IDF · FastAPI
 
 </td></tr></table>
 <table align="left"><tr><td width="416" valign="top" align="center">
@@ -770,7 +783,9 @@ A Rust order book that matches a limit order in 505&nbsp;ns, a C++20 engine that
 
 <p align="center">
   <a href="https://github.com/vladimir120307-droid/esp32-fleet-telemetry"><img src="img/panels/card-esp32-fleet-telemetry.svg" width="415" alt="esp32-fleet-telemetry: Firmware, signed uploads, server, dashboard. 40 simulated devices, 24 h with outages, nothing lost."></a>
+  <a href="https://github.com/vladimir120307-droid/powercut-boot"><img src="img/panels/card-powercut-boot.svg" width="415" alt="powercut-boot: Bootloader for microcontrollers that finishes an update even if the power goes out in the middle of it."></a>
   <a href="https://github.com/vladimir120307-droid/serial-protocol-analyzer"><img src="img/panels/card-serial-protocol-analyzer.svg" width="415" alt="serial-protocol-analyzer: Takes a capture of an unknown protocol and finds the frames, length, checksum and fields."></a>
+  <a href="https://github.com/vladimir120307-droid/usb-bottleneck"><img src="img/panels/card-usb-bottleneck.svg" width="415" alt="usb-bottleneck: Shows which USB devices are held back by the socket, the cable or a slow hub, and what to do about it."></a>
   <a href="https://github.com/vladimir120307-droid/aruco-alignment-demo"><img src="img/panels/card-aruco-alignment-demo.svg" width="415" alt="aruco-alignment-demo: Guides a tool into place with a ring of markers. Median error 0.02° on 1,400 rendered frames."></a>
   <a href="https://github.com/vladimir120307-droid/flutter-ble-heart-rate"><img src="img/panels/card-flutter-ble-heart-rate.svg" width="415" alt="flutter-ble-heart-rate: Heart rate over Bluetooth LE in Flutter: zones, HRV, signal loss, reconnects. Tested with a simulated strap."></a>
 </p>
@@ -819,6 +834,7 @@ A Rust order book that matches a limit order in 505&nbsp;ns, a C++20 engine that
 | [`epson-l3250-reset`](https://github.com/vladimir120307-droid/epson-l3250-reset) | PowerShell | Resets the waste ink counter of an Epson L3250 over the network |
 | [`joker`](https://github.com/vladimir120307-droid/joker) | JavaScript | Browser extension and app that keep a page from noticing you switched to another window or tab |
 | [`netprobe`](https://github.com/vladimir120307-droid/netprobe) | Go | Network diagnostics in one binary |
+| [`usb-bottleneck`](https://github.com/vladimir120307-droid/usb-bottleneck) | C++ / Direct2D | Shows which USB devices are held back by the socket, the cable or a slow hub |
 | [`kiosk-launcher`](https://github.com/vladimir120307-droid/kiosk-launcher) | C# / WebView2 | One web page fullscreen on Windows, brought back if it's closed, killed or frozen |
 
 #### Algorithmic Trading Bots
@@ -865,11 +881,14 @@ A Rust order book that matches a limit order in 505&nbsp;ns, a C++20 engine that
 | [`esp32-fleet-telemetry`](https://github.com/vladimir120307-droid/esp32-fleet-telemetry) | C++ / Python | Firmware to dashboard for device fleets on customers' WiFi |
 | [`esp32-firmware-audit`](https://github.com/vladimir120307-droid/esp32-firmware-audit) | Python | 29 checks for EN 18031 and the Cyber Resilience Act |
 | `tunerx` <img src="img/panels/lock.svg" height="13" alt="private"> / `ecu-flasher` <img src="img/panels/lock.svg" height="13" alt="private"> | Python | Professional ECU tuning & flashing tools |
+| [`powercut-boot`](https://github.com/vladimir120307-droid/powercut-boot) | C / Cortex-M | Bootloader that finishes an update even after a power cut |
 | [`can-log-explorer`](https://github.com/vladimir120307-droid/can-log-explorer) | Rust / WebAssembly | CAN logs in the browser, decoded with a DBC |
 | [`serial-protocol-analyzer`](https://github.com/vladimir120307-droid/serial-protocol-analyzer) | Python / Qt | Works out an unknown serial protocol from a capture |
 | [`edger-vision`](https://github.com/vladimir120307-droid/edger-vision) | Python / OpenCV | Machine vision for a sawmill edger |
 | [`aruco-alignment-demo`](https://github.com/vladimir120307-droid/aruco-alignment-demo) | Python / OpenCV | Tool alignment from a ring of markers |
 | [`boardcase`](https://github.com/vladimir120307-droid/boardcase) | TypeScript / three.js | A printable case from a KiCad board |
+| [`shelf-configurator`](https://github.com/vladimir120307-droid/shelf-configurator) | TypeScript / three.js | A shelf pulled to size in 3D, with price, cut list and DXF |
+| [`wind-tunnel`](https://github.com/vladimir120307-droid/wind-tunnel) | TypeScript / WebGPU | Airflow and drag of a 3D model in the browser |
 | `DeviationHeatMapPlugin` <img src="img/panels/lock.svg" height="13" alt="private"> | C++ | Custom deviation heatmap visualization plugin |
 
 #### Data, Security & Math
@@ -877,6 +896,7 @@ A Rust order book that matches a limit order in 505&nbsp;ns, a C++20 engine that
 |---------|-------|-------------|
 | [`web-data-pipeline`](https://github.com/vladimir120307-droid/web-data-pipeline) | Python | Resumable, validated, polite scraping |
 | [`email-deliverability-checker`](https://github.com/vladimir120307-droid/email-deliverability-checker) | Python | What to fix in DNS when mail lands in spam |
+| [`rls-audit`](https://github.com/vladimir120307-droid/rls-audit) | TypeScript / Postgres | Can one customer of a Supabase app get at the data of another? |
 | [`appsec-saas-assessment-kit`](https://github.com/vladimir120307-droid/appsec-saas-assessment-kit) | Docs | Method, templates and a sample report for SaaS security assessments |
 | [`slot-math-demo`](https://github.com/vladimir120307-droid/slot-math-demo) | Python | Exact return of a slot game, checked with Monte Carlo |
 | [`table-games-math`](https://github.com/vladimir120307-droid/table-games-math) | Python | Baccarat, roulette, blackjack dealer results and a side bet of my own |
