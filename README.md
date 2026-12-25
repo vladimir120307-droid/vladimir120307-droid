@@ -1,3 +1,5 @@
+<!-- © Cyber_Lord, https://github.com/vladimir120307-droid. All rights reserved, see LICENSE. This page is not a template: its films, drawings, texts and code may not be copied. -->
+
 <p>
 <picture>
   <source media="(max-width: 640px)" type="image/avif" srcset="img/film/hero-s.avif">
@@ -40,7 +42,7 @@
 <p>
 <picture>
   <source media="(max-width: 640px)" srcset="img/panels/counters-s.svg">
-  <img src="img/panels/counters.svg" width="100%" align="top" alt="500K+ projects. On GitHub: 36 public repos, about 1.1M lines of code, 26 languages, 98 stars, 9.3k release downloads, 29.6k repository views, 14.4k clones">
+  <img src="img/panels/counters.svg" width="100%" align="top" alt="500K+ projects. Below: live numbers from GitHub">
 </picture>
 </p>
 
@@ -63,7 +65,7 @@
 <p>
 <picture>
   <source media="(max-width: 640px)" srcset="img/panels/about-s.svg">
-  <img src="img/panels/about.svg" width="100%" align="top" alt="I'm an independent engineer with a lot of interesting projects of my own on GitHub: embedded firmware, automotive ECU work, binary reverse engineering, algorithmic trading, AI agents, DeFi, full-stack apps. 500K+ projects and counting. Pick anything below. There's something fun in every folder. From silicon to cloud, hex bytes to React components: I build what works.">
+  <img src="img/panels/about.svg" width="100%" align="top" alt="I'm Cyber_Lord, an independent engineer with a lot of interesting projects of my own on GitHub: embedded firmware, automotive ECU work, binary reverse engineering, algorithmic trading, AI agents, DeFi, full-stack apps. 500K+ projects and counting. Pick anything below. There's something fun in every folder. From silicon to cloud, hex bytes to React components: I build what works.">
 </picture>
 </p>
 
@@ -987,7 +989,9 @@ Collected every day across my public repositories: views, clones, release downlo
 
 <p align="center">Building systems that trade, monitor, and control — from silicon to cloud.</p>
 
-<p align="center"><sub>Charts, cards, the galaxy and the planets are drawn once a day from live data by <a href="scripts/draw.py"><code>scripts/draw.py</code></a>. Font: <a href="https://vercel.com/font">Geist</a>. Logos: <a href="https://simpleicons.org">Simple Icons</a>.<br>
+<p align="center"><b>© Cyber_Lord. All rights reserved.</b><br>This page is not a template. Link to it, share it, but don't copy it. <a href="LICENSE">License</a></p>
+
+<p align="center"><sub>Charts, cards, the galaxy and the planets are drawn once a day from live data by my own code. Font: <a href="https://vercel.com/font">Geist</a>. Logos: <a href="https://simpleicons.org">Simple Icons</a>.<br>
 Not affiliated with, sponsored by or endorsed by any car maker on this page. The names belong to their owners.</sub></p>
 <details>
 <summary><sub>Who made the 3D car models</sub></summary>

@@ -1,3 +1,4 @@
+# © Cyber_Lord. All rights reserved, see LICENSE. https://github.com/vladimir120307-droid
 """Technologies as trees of light: one bright root per field, a rope of fine fibers, a star per technology.
 
 One engine for all sheets. A growth direction only places the leaves, the title and the hubs the rope runs

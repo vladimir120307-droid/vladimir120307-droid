@@ -1,3 +1,4 @@
+# © Cyber_Lord. All rights reserved, see LICENSE. https://github.com/vladimir120307-droid
 """Drawing kit for the profile panels: black space, thin light, one red and one green.
 
 Red marks what gets taken apart, green marks what gets built, everything else is white.
@@ -7,6 +8,7 @@ version for desktop and a narrow one ("-s") for phones.
 """
 import html
 import json
+import math
 import random
 from pathlib import Path
 
@@ -53,6 +55,12 @@ def short(v):
     return f"{v / 1e6:.2f}M" if v >= 1e6 else f"{v:,}"
 
 
+MARK = "\u00a9 CYBER_LORD"            # the visible signature; the author's data below goes into every file
+META = ('<metadata><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dc="http://purl.org/dc/elements/1.1/"><rdf:Description rdf:about="">'
+        "<dc:creator>Cyber_Lord</dc:creator><dc:rights>\u00a9 Cyber_Lord. All rights reserved.</dc:rights>"
+        "<dc:source>https://github.com/vladimir120307-droid</dc:source></rdf:Description></rdf:RDF></metadata>")
+
+
 class Panel:
     def __init__(self, name, w, h, title, desc=""):
         self.name, self.w, self.h, self.title, self.desc = name, w, h, title, desc
@@ -93,7 +101,7 @@ class Panel:
         """Small mono capitals: axis names, eyebrows, units."""
         self.out.append(self.t(x, y, text.upper(), size, fill, "m", at, 90, **k))
 
-    def head(self, eyebrow, title, sub="", x=36, y=44, size=30, room=None, mark=None):
+    def head(self, eyebrow, title, sub="", x=36, y=44, size=30, room=None, mark=None, sign=True):
         """Mono eyebrow, a thin title, a line of context. Returns the y below them."""
         room = room or self.w - 2 * x
         if self.small:
@@ -101,6 +109,8 @@ class Panel:
         if mark:
             self.dot(x + 3, y - 4, mark, 2.6)
         self.caps(x + (15 if mark else 0), y, eyebrow, 13.5 if self.small else 11, "ink3")
+        if sign:
+            self.sign(self.w - x, y)
         y += size * 1.18
         for ln in wrap(title, room, size, "u"):
             self.text(x - size * .05, y, ln, size, "ink", "u", track=-18)
@@ -110,6 +120,28 @@ class Panel:
             self.text(x, y, ln, 14 if self.small else 13.5, "ink2")
             y += 19
         return y
+
+    def sign(self, x, y, at="end", size=None):
+        self.caps(x, y, MARK, size or (12.5 if self.small else 11), "ink3", at=at, o=.8)
+
+    def along(self, pts, text, size=9, fill="ink3", o=.8, track=160):
+        """Small capitals that follow a line of points, set in its middle. The line has to run from left to right."""
+        f, run, used = FACES["m"], [0], ""
+        for a, b in zip(pts, pts[1:]):
+            run.append(run[-1] + math.dist(a, b))
+        adv = [(f["g"][c][0] + track) * size / 1000 for c in text]
+        s, i = (run[-1] - sum(adv)) / 2, 0
+        for c, w in zip(text, adv):
+            mid = s + w / 2
+            while i < len(pts) - 2 and run[i + 1] < mid:
+                i += 1
+            (x0, y0), (x1, y1), q = pts[i], pts[i + 1], (mid - run[i]) / (run[i + 1] - run[i])
+            if f["g"][c][1]:
+                self.used[f"m{ord(c):x}"] = f["g"][c][1]
+                turn = math.degrees(math.atan2(y1 - y0, x1 - x0))
+                used += f'<use href="#m{ord(c):x}" transform="translate({n(x0 + (x1 - x0) * q)} {n(y0 + (y1 - y0) * q)})rotate({n(turn)})scale({size / 1000:g})translate({-f["g"][c][0] // 2})"/>'
+            s += w
+        self += f'<g fill="{col(fill)}" fill-opacity="{o:g}">{used}</g>'
 
     # ---- space --------------------------------------------------------------------
     def space(self, stars=1.0, clouds=True, frame=True, rx=12):
@@ -184,7 +216,7 @@ class Panel:
         glyphs = "".join(f'<path id="{k}" d="{d}"/>' for k, d in sorted(self.used.items()))
         css = "".join(self.css) + "@media(prefers-reduced-motion:reduce){*{animation:none!important}}"
         svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{self.w}" height="{self.h}" viewBox="0 0 {self.w} {self.h}" role="img">'
-               f"<title>{html.escape(self.title)}</title>" + (f"<desc>{html.escape(self.desc)}</desc>" if self.desc else "")
+               f"<title>{html.escape(self.title)}</title>{META}" + (f"<desc>{html.escape(self.desc)}</desc>" if self.desc else "")
                + f"<style>{css}</style><defs>{''.join(self.defs)}{glyphs}</defs>{''.join(self.out)}</svg>")
         OUT.mkdir(parents=True, exist_ok=True)
         (OUT / f"{self.name}.svg").write_text(svg, encoding="utf-8", newline="\n")

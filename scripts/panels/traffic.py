@@ -1,3 +1,4 @@
+# © Cyber_Lord. All rights reserved, see LICENSE. https://github.com/vladimir120307-droid
 """Daily views and visitors of all public repositories: one bright line, a cursor that reads it."""
 import json
 from collections import Counter

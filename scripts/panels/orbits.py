@@ -1,3 +1,4 @@
+# © Cyber_Lord. All rights reserved, see LICENSE. https://github.com/vladimir120307-droid
 """Languages as a planetary system: a small sun, thin orbits, every planet lit from the sun's side.
 
 Two named planets share a lane and stay opposite each other. Neighboring lanes are in resonance
@@ -6,7 +7,7 @@ Two named planets share a lane and stay opposite each other. Neighboring lanes a
 import math
 import re
 
-from .kit import C, Panel, n, width
+from .kit import C, MARK, Panel, n, width
 
 LOOP = 360                              # seconds until all named planets are back where they started
 STEPS = 36                              # samples of one turn
@@ -186,7 +187,8 @@ def draw(d):
                   f'<circle r="{n(size * 2.8)}" fill="url(#ha)"/><circle r="{n(size + 1.5)}" fill="{C["bg"]}"/><circle r="{n(size)}" fill="url(#n{i})" stroke="#fff" stroke-opacity=".28" stroke-width=".5"/></g>'
                   f'<g stroke="{C["bg"]}" stroke-width="{round(3000 / fs)}" stroke-linejoin="round">{rim}</g>'
                   f'<g opacity="{seen[0]}"><animate attributeName="opacity" values="{";".join(seen)}" {loop}/>{label}</g></g>')
-        p.head("Languages", title, sub, room=None if small else 330)
+        p.head("Languages", title, sub, room=None if small else 330, sign=False)
+        p.along([sky.at(lanes[-1] + (30 if small else 24), math.radians(q))[:2] for q in range(-150, -29, 2)], MARK, 11.5, "ink2", .75)       # the name stands on the outer orbit
 
         # the list
         low = math.floor(math.log10(max(rows[-1][1], 10))) - 1

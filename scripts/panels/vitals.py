@@ -1,3 +1,4 @@
+# © Cyber_Lord. All rights reserved, see LICENSE. https://github.com/vladimir120307-droid
 """Vital signs: five daily series over one time axis, read by one cursor; the date and the numbers run with it."""
 import json
 from collections import Counter

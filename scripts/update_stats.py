@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# © Cyber_Lord. All rights reserved, see LICENSE. https://github.com/vladimir120307-droid
 """
 Daily numbers for the profile page.
 

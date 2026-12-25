@@ -1,3 +1,4 @@
+# © Cyber_Lord. All rights reserved, see LICENSE. https://github.com/vladimir120307-droid
 """Measured times from my projects on one logarithmic axis: a ray of light that runs into the depth, a gate at every power of ten."""
 import math
 
@@ -136,6 +137,7 @@ def draw(_):
         if small:
             clear(p, 0, 20, 440, 150)
             p.caps(24, 38, "Measured times", 12)
+            p.sign(440 - 24, 38)
             for i, q in enumerate(("Nine orders of magnitude,", "all measured.")):
                 p.text(22.7, 70 + 31 * i, q, 27, "ink", "u", track=-18)
             for i, q in enumerate(wrap(SUB, 392, 14)):

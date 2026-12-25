@@ -1,3 +1,4 @@
+# © Cyber_Lord. All rights reserved, see LICENSE. https://github.com/vladimir120307-droid
 """Project cards: one film still per project over its name, what it does and its live numbers.
 
 A scene is drawn in the units of the window, 383 x 200, with (0, 0) in the top left corner. Its base state is

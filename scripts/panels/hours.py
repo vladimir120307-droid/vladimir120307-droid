@@ -1,3 +1,4 @@
+# © Cyber_Lord. All rights reserved, see LICENSE. https://github.com/vladimir120307-droid
 """Commits by hour as a total eclipse, commits by weekday as seven lights on a horizon.
 
 The corona is a 24 hour dial with midnight on top: a ray is as long as the commits of its hour.
@@ -157,6 +158,7 @@ def draw(d):
             p.text(x, my - h / 2 + size * .72, name, size, "ink", "l", at=at)
             p.caps(x, my + h / 2, count, cap, "ink2", at=at)
         week(p, days, *row, cap)
-        p.head("Busiest day, busiest hour", title, sub, room=None if small else 360)
+        p.head("Busiest day, busiest hour", title, sub, room=None if small else 360, sign=False)
+        p.caps(e.cx, e.cy - e.R * .26, "\u00a9 Cyber_Lord", 11.5 if small else 11, "ink2", at="middle")            # signed like the dial of a watch
         out.append(p.save())
     return out

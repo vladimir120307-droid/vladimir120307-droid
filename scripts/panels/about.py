@@ -1,9 +1,10 @@
+# © Cyber_Lord. All rights reserved, see LICENSE. https://github.com/vladimir120307-droid
 """About me, set like the opening words of a film: the text in deep space, the edge of a planet below it."""
 from .kit import C, Panel, n, width, wrap
 from .titles import clear, core, dots, halo, line, rim, spot
 
 TEXT = [
-    "I'm an independent engineer with a lot of interesting projects of my own on GitHub: embedded firmware, automotive ECU work, binary reverse engineering, algorithmic trading, AI agents, DeFi, full-stack apps. 500K+ projects and counting.",
+    "I'm Cyber_Lord, an independent engineer with a lot of interesting projects of my own on GitHub: embedded firmware, automotive ECU work, binary reverse engineering, algorithmic trading, AI agents, DeFi, full-stack apps. 500K+ projects and counting.",
     "Pick anything below. There's something fun in every folder.",
     "From silicon to cloud, hex bytes to React components: I build what works.",
 ]

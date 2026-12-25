@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# © Cyber_Lord. All rights reserved, see LICENSE. https://github.com/vladimir120307-droid
 """Draws every picture on the profile page into img/panels. Run update_stats.py first for fresh numbers.
 
     python scripts/draw.py            all panels

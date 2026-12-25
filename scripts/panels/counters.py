@@ -1,3 +1,4 @@
+# © Cyber_Lord. All rights reserved, see LICENSE. https://github.com/vladimir120307-droid
 """Live totals: thin numbers on black that decode themselves every few seconds."""
 from .kit import Panel, active_days, n, short, width
 
@@ -23,6 +24,7 @@ def draw(d):
         else:
             p.flicker(px - 4, 90, "500K+", 90, track=-30)
             p.text(px + 22 + width("500K+", 90, "u", -30), 90, "projects.", 90, "ink", "u", track=-30)
+        p.sign(W - px, 160 if small else 30)
         top += band
         p.hair(f"M{px} {n(top - 2)}H{W - px}", .09)
         cw = (W - 2 * 8) / cols

@@ -1,3 +1,4 @@
+# © Cyber_Lord. All rights reserved, see LICENSE. https://github.com/vladimir120307-droid
 """Chapter titles: thin type above the edge of a planet, and on the right a small picture made of light."""
 import math
 import re

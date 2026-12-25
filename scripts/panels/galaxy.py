@@ -1,3 +1,4 @@
+# © Cyber_Lord. All rights reserved, see LICENSE. https://github.com/vladimir120307-droid
 """A year of contributions as a spiral galaxy seen at an angle.
 
 One star is one day, on a single spiral that leaves the core a year ago and ends today. The
@@ -6,9 +7,10 @@ specks round a star are its contributions. The faint arms behind the days only t
 import math
 from datetime import date
 
-from .kit import C, Panel, n, width
+from .kit import C, MARK, Panel, n, width
 
 TAU = 2 * math.pi
+SIGNED = {False: (.80, 1.02), True: (.80, 1.05)}              # where the name lies on the empty arm, as shares of the radius
 
 
 class Disc:
@@ -213,7 +215,7 @@ def draw(d):
     active = sorted(v for _, v in days if v) or [1]
     full = max(4, active[int(len(active) * .93)])               # a strong day; one record must not dim the rest
     share = min(1, 2400 / max(1, total))                        # a speck is a contribution until there are too many for one file
-    title, sub = f"{total:,} contributions.", "One star is one day. The busier the day, the brighter it burns."
+    title, sub = f"{total:,} contributions.", "A bright star is a busy day. The green one is today."
     out = []
     for small in (False, True):
         W, H = (440, 620) if small else (880, 600)
@@ -242,13 +244,17 @@ def draw(d):
         core = [(*g.screen(g.R * r * math.cos(a), g.R * r * math.sin(a)), 5 - 19 * r) for r in (0, .04, .08, .12, .16, .2, .24) for a in (TAU * j / 16 for j in range(16))]
         room = Room(W, H, core + [(x, y, .5) for x, y in motes] + [(x, y, 1.5 + 3 * s) for x, y, s, _ in stars] + [(x, y, .3) for x, y in quiet] + rays)
         room.taken.append((0, 0, 440, 132) if small else (0, 0, head[2] + 12, 122))
+        lo, hi = SIGNED[small]
+        arm = [g.screen(r * math.cos(g.angle(r) + math.pi), r * math.sin(g.angle(r) + math.pi)) for r in (g.R * (hi - (hi - lo) * j / 60) for j in range(61))]
+        room.taken += [(x - 8, y - 12, x + 8, y + 6) for x, y in arm[8:54:2]]             # no label over the name
         cap, ns = (14, 34) if small else (11, 32)
         up = cap * .72
         today = room.best(beside(*now, width("TODAY", cap, "m", 90), up, 15))
         num, when = f"{days[top][1]:,}", f"{days[top][0]:%b} {days[top][0].day}".upper()
         fw, fh = max(width(num, ns, "u", -20), width(when, cap, "m", 90)), ns * .72 + 8 + up
         tx, ty = next((s[:2] for s in best if s[3] == top), now)
-        flag = room.best(flags(g, tx, ty, fw, fh, H)) if best else None
+        clear = lambda end: not any(abs(x - tx) < 10 and min(ty, end) < y + 6 and y - 12 < max(ty, end) for x, y in arm[8:54:2])      # nor the line of the flag
+        flag = room.best(f for f in flags(g, tx, ty, fw, fh, H) if clear(f[2][2])) if best else None
         if flag:
             room.taken.append((tx - 5, min(ty, flag[2]), tx + 5, max(ty, flag[2])))
         months = []
@@ -303,6 +309,7 @@ def draw(d):
             p.caps(x0, y0 + fh, when, cap, "ink2", at=at)
         if today:
             p.caps(*today, "TODAY", cap, "ink")
-        p.head("The last year", title, sub)
+        p.head("The last year", title, sub, sign=False)
+        p.along(arm, MARK, 12.5 if small else 12, "ink2", .75)
         out.append(p.save())
     return out

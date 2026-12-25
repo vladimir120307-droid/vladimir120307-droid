@@ -1,3 +1,4 @@
+# © Cyber_Lord. All rights reserved, see LICENSE. https://github.com/vladimir120307-droid
 """Small things that sit in the text: buttons, menu links, colour dots."""
 from .kit import C, OUT, Panel, n, width
 
