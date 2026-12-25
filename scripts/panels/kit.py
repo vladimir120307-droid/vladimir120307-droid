@@ -1,28 +1,23 @@
-"""Drawing kit for the profile panels: colours, outlined text, the board they sit on.
+"""Drawing kit for the profile panels: black space, thin light, one red and one green.
 
-Standard library only. Text is drawn as glyph outlines (glyphs.json), so a panel
-looks the same everywhere and needs no font files. Every panel has a wide version
-for desktop and a narrow one ("-s") for phones.
+Red marks what gets taken apart, green marks what gets built, everything else is white.
+Standard library only. Text is drawn as glyph outlines (glyphs.json, from Geist, OFL),
+so a panel looks the same everywhere and needs no font files. Every panel has a wide
+version for desktop and a narrow one ("-s") for phones.
 """
 import html
 import json
+import random
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 OUT = ROOT / "img" / "panels"
-FACES = json.loads((HERE / "glyphs.json").read_text(encoding="utf-8"))
-for f in "mb":
-    FACES[f]["g"]["→"] = [600, "M50-370H400L280-490L340-550L560-330L340-110L280-170L400-290H50Z"]
-for f in "ds":
-    FACES[f]["g"]["µ"] = FACES["b"]["g"]["µ"]
+FACES = json.loads((HERE / "glyphs.json").read_text(encoding="utf-8"))   # u ultralight, l light, r regular, m mono
 
 C = {
-    "mask0": "#10062a", "mask": "#1b0d3d", "mask2": "#28155a", "cell": "#0c0520",
-    "trace": "#3d2380", "trace2": "#6b46d0",
-    "gold": "#f0bf4c", "gold2": "#ffe9b0", "gold3": "#a9761d",
-    "silk": "#f6f2ff", "silk2": "#c0b3e6", "silk3": "#9384c4",
-    "data": "#a684ff", "data2": "#d9caff", "off": "#2c1a5e", "hot": "#ffffff",
+    "bg": "#030405", "ink": "#f3f5f8", "ink2": "#aab0ba", "ink3": "#747b86", "ink4": "#3d424a", "line": "#1b1e23",
+    "red": "#ff4b5c", "green": "#35e0a1", "ice": "#cfdfff", "white": "#ffffff",
 }
 
 
@@ -35,13 +30,13 @@ def col(c):
     return C.get(c, c)
 
 
-def width(t, size, face="m", track=0):
+def width(t, size, face="r", track=0):
     f = FACES[face]
     w = sum(f["g"][c][0] + track + f["kern"].get(t[i:i + 2], 0) for i, c in enumerate(t))
     return (w - track) * size / 1000
 
 
-def wrap(t, limit, size, face="m"):
+def wrap(t, limit, size, face="r"):
     lines, cur = [], ""
     for word in t.split():
         nxt = f"{cur} {word}".strip()
@@ -53,18 +48,33 @@ def wrap(t, limit, size, face="m"):
     return lines + [cur] if cur else lines
 
 
+def short(v):
+    """1,090,282 -> 1.09M, 29,595 -> 29,595"""
+    return f"{v / 1e6:.2f}M" if v >= 1e6 else f"{v:,}"
+
+
 class Panel:
     def __init__(self, name, w, h, title, desc=""):
         self.name, self.w, self.h, self.title, self.desc = name, w, h, title, desc
         self.out, self.css, self.defs, self.used = [], [], [], {}
         self.small = name.endswith("-s")
+        self.rnd = random.Random(name.removesuffix("-s"))     # same stars every day: no diff without news
 
     def __iadd__(self, x):
         self.out.append(x)
         return self
 
-    def t(self, x, y, text, size=13, fill="silk", face="m", at="start", track=0, attrs=""):
-        """Text as a string of <use> glyphs; (x, y) is the baseline."""
+    def rule(self, css):
+        if css not in self.css:
+            self.css.append(css)
+
+    def define(self, x):
+        if x not in self.defs:
+            self.defs.append(x)
+
+    # ---- text -------------------------------------------------------------------
+    def t(self, x, y, text, size=13, fill="ink", face="r", at="start", track=0, o=1, attrs=""):
+        """Text as a string of <use> glyphs; (x, y) is the baseline, track is in 1/1000 em."""
         f, pen, uses = FACES[face], 0, []
         for i, c in enumerate(text):
             adv, d = f["g"][c]
@@ -73,48 +83,103 @@ class Panel:
                 uses.append(f'<use href="#{face}{ord(c):x}"' + (f' x="{round(pen)}"' if pen else "") + "/>")
             pen += adv + track + f["kern"].get(text[i:i + 2], 0)
         x -= {"start": 0, "middle": .5, "end": 1}[at] * (pen - track) * size / 1000
-        return f'<g transform="translate({n(x)} {n(y)})scale({size / 1000:g})" fill="{col(fill)}"{" " + attrs if attrs else ""}>{"".join(uses)}</g>'
+        op = f' fill-opacity="{o:g}"' if o < 1 else ""
+        return f'<g transform="translate({n(x)} {n(y)})scale({size / 1000:g})" fill="{col(fill)}"{op}{" " + attrs if attrs else ""}>{"".join(uses)}</g>'
 
     def text(self, *a, **k):
         self.out.append(self.t(*a, **k))
 
-    def rule(self, css):
-        if css not in self.css:
-            self.css.append(css)
+    def caps(self, x, y, text, size=11, fill="ink3", at="start", **k):
+        """Small mono capitals: axis names, eyebrows, units."""
+        self.out.append(self.t(x, y, text.upper(), size, fill, "m", at, 90, **k))
 
-    def board(self, holes=True, pour=True, bottom=True):
-        w, h = self.w, self.h
-        self.defs.append(
-            f'<linearGradient id="bd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22104b"/><stop offset="1" stop-color="{C["mask0"]}"/></linearGradient>'
-            f'<pattern id="pour" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 4.5H9" stroke="{C["trace"]}" stroke-opacity=".28"/></pattern>')
-        self += f'<rect x=".75" y=".75" width="{w - 1.5}" height="{h - 1.5}" rx="14" fill="url(#bd)" stroke="{C["trace"]}" stroke-width="1.5"/>'
-        if pour:
-            self += f'<rect x="8" y="8" width="{w - 16}" height="{h - 16}" rx="9" fill="url(#pour)"/>'
-        if holes:
-            for x in (19, w - 19):
-                for y in (19, h - 19) if bottom else (19,):
-                    self += f'<circle cx="{x}" cy="{y}" r="6.2" fill="{C["mask0"]}" stroke="{C["gold"]}" stroke-width="3"/>'
-
-    def head(self, title, sub="", x=40, y=43, size=21, room=None):
-        """Panel title and a line of context. Returns the y below them."""
+    def head(self, eyebrow, title, sub="", x=36, y=44, size=30, room=None, mark=None):
+        """Mono eyebrow, a thin title, a line of context. Returns the y below them."""
         room = room or self.w - 2 * x
-        size = 19 if self.small else size
-        for line in wrap(title, room, size, "d"):
-            self.text(x, y, line, size, "silk", "d")
-            y += size * 1.24
-        for line in wrap(sub, room, 12.5) if sub else []:
-            self.text(x, y - 2, line, 12.5, "silk2")
-            y += 17.5
+        if self.small:
+            x, y, size, room = 24, 38, 27, self.w - 48
+        if mark:
+            self.dot(x + 3, y - 4, mark, 2.6)
+        self.caps(x + (15 if mark else 0), y, eyebrow, 13.5 if self.small else 11, "ink3")
+        y += size * 1.18
+        for ln in wrap(title, room, size, "u"):
+            self.text(x - size * .05, y, ln, size, "ink", "u", track=-18)
+            y += size * 1.16
+        y -= size * .28
+        for ln in wrap(sub, room, 14 if self.small else 13.5) if sub else []:
+            self.text(x, y, ln, 14 if self.small else 13.5, "ink2")
+            y += 19
         return y
 
-    def pulse(self, d, secs, delay=0, w=2.6, color="hot", halo="data", dash=5):
-        """A bright bit of signal running along a path."""
-        self.rule(f"@keyframes run{{from{{stroke-dashoffset:{100 + dash}}}to{{stroke-dashoffset:0}}}}")
-        self.rule(".p{fill:none;stroke-linecap:round;stroke-linejoin:round;animation:run linear infinite}")
-        for wd, c, o in ((w * 3.4, halo, .33), (w, color, 1)):
-            self += (f'<path class="p" d="{d}" pathLength="100" stroke="{col(c)}" stroke-width="{n(wd)}" stroke-opacity="{o}" '
-                     f'stroke-dasharray="{dash} {100 + dash}" stroke-dashoffset="{100 + dash}" style="animation-duration:{secs}s;animation-delay:{n(delay)}s"/>')
+    # ---- space --------------------------------------------------------------------
+    def space(self, stars=1.0, clouds=True, frame=True, rx=12):
+        """The black everything floats in: faint clouds, stars, a hairline frame."""
+        w, h, r = self.w, self.h, self.rnd
+        self.define(f'<clipPath id="fr"><rect width="{w}" height="{h}" rx="{rx}"/></clipPath>')
+        self += f'<rect width="{w}" height="{h}" rx="{rx}" fill="{C["bg"]}"/><g clip-path="url(#fr)">'
+        if clouds:
+            self.define('<radialGradient id="cl"><stop offset="0" stop-color="#b9c8e6" stop-opacity=".085"/><stop offset=".55" stop-color="#b9c8e6" stop-opacity=".03"/><stop offset="1" stop-color="#b9c8e6" stop-opacity="0"/></radialGradient>')
+            for _ in range(3):
+                self += f'<ellipse cx="{n(r.uniform(0, w))}" cy="{n(r.uniform(0, h))}" rx="{n(r.uniform(.25, .5) * w)}" ry="{n(r.uniform(.3, .6) * h)}" fill="url(#cl)"/>'
+        k = int(w * h / 3400 * stars)
+        far = "".join(f"M{n(r.uniform(0, w))} {n(r.uniform(0, h))}h0" for _ in range(k))
+        mid = "".join(f"M{n(r.uniform(0, w))} {n(r.uniform(0, h))}h0" for _ in range(k // 3))
+        self += f'<g fill="none" stroke="#fff" stroke-linecap="round"><path d="{far}" stroke-width=".8" stroke-opacity=".28"/><path d="{mid}" stroke-width="1.2" stroke-opacity=".45"/></g>'
+        self.rule("@keyframes tw{0%,100%{opacity:.95}50%{opacity:.2}}.tw{animation:tw 5s ease-in-out infinite}")
+        for _ in range(max(3, k // 14)):
+            self += f'<circle class="tw" cx="{n(r.uniform(0, w))}" cy="{n(r.uniform(0, h))}" r="{n(r.uniform(.7, 1.15))}" fill="#fff" style="animation-delay:-{n(r.uniform(0, 5))}s;animation-duration:{n(r.uniform(3.5, 7))}s"/>'
+        self += "</g>"
+        if frame:
+            self += f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="11.5" fill="none" stroke="#fff" stroke-opacity=".11"/>'
 
+    # ---- light ----------------------------------------------------------------------
+    def glow(self, d, c="white", w=1.3, o=1, cls="", attrs=""):
+        """A thin line of light: two wide faint strokes under a bright one."""
+        a = f'{" class=" + chr(34) + cls + chr(34) if cls else ""}{" " + attrs if attrs else ""}'
+        self += f'<g fill="none" stroke="{col(c)}" stroke-linejoin="round" stroke-linecap="round"{a}><path d="{d}" stroke-width="{n(w * 7)}" stroke-opacity="{.045 * o:.3g}"/><path d="{d}" stroke-width="{n(w * 3)}" stroke-opacity="{.13 * o:.3g}"/><path d="{d}" stroke-width="{n(w)}" stroke-opacity="{o:g}"/></g>'
+
+    def hair(self, d, o=.12, w=1, dash=""):
+        """Hairlines: axes, grid, leaders."""
+        self += f'<path d="{d}" fill="none" stroke="#fff" stroke-opacity="{o:g}" stroke-width="{w}"' + (f' stroke-dasharray="{dash}"' if dash else "") + "/>"
+
+    def star(self, x, y, c="white", r=2.2, o=1, attrs=""):
+        """A point of light with its halo, as a string."""
+        k = col(c)
+        g = "h" + k.lstrip("#")
+        self.define(f'<radialGradient id="{g}"><stop offset="0" stop-color="{k}" stop-opacity=".55"/><stop offset=".25" stop-color="{k}" stop-opacity=".17"/><stop offset="1" stop-color="{k}" stop-opacity="0"/></radialGradient>')
+        core = "#fff" if c in ("white", "ice") else k
+        return f'<g{" " + attrs if attrs else ""}{f" opacity={chr(34)}{o:g}{chr(34)}" if o < 1 else ""}><circle cx="{n(x)}" cy="{n(y)}" r="{n(r * 5.5)}" fill="url(#{g})"/><circle cx="{n(x)}" cy="{n(y)}" r="{n(r)}" fill="{core}"/></g>'
+
+    def dot(self, *a, **k):
+        self.out.append(self.star(*a, **k))
+
+    def corners(self, x, y, w, h, k=11, o=.5, sw=1.2):
+        """Four corner brackets round a box."""
+        self += (f'<path d="M{n(x)} {n(y + k)}V{n(y)}H{n(x + k)}M{n(x + w - k)} {n(y)}H{n(x + w)}V{n(y + k)}M{n(x + w)} {n(y + h - k)}V{n(y + h)}H{n(x + w - k)}M{n(x + k)} {n(y + h)}H{n(x)}V{n(y + h - k)}" '
+                 f'fill="none" stroke="#fff" stroke-opacity="{o:g}" stroke-width="{sw}"/>')
+
+    def pulse(self, d, secs, delay=0, c="white", w=1.6, dash=4, o=1):
+        """A bit of light running along a path, over and over."""
+        self.rule("@keyframes run{from{stroke-dashoffset:var(--d)}to{stroke-dashoffset:-100}}")
+        self.rule(".p{fill:none;stroke-linecap:round;stroke-linejoin:round;animation:run linear infinite}")
+        for wd, a in ((w * 5, .10), (w * 2.6, .30), (w, 1)):
+            self += (f'<path class="p" d="{d}" pathLength="100" stroke="{col(c)}" stroke-width="{n(wd)}" stroke-opacity="{a * o:.3g}" stroke-dasharray="{dash} 400" stroke-dashoffset="{dash}" '
+                     f'style="--d:{dash};animation-duration:{n(secs)}s;animation-delay:{n(delay)}s"/>')
+
+    def flicker(self, x, y, text, size, face="u", fill="ink", at="start", track=-20, cycle=13, delay=0):
+        """A number that decodes itself once per cycle: wrong digits flash by, then the right ones stay."""
+        self.rule(f"@keyframes on{{0%{{opacity:0}}1.6%,100%{{opacity:1}}}}@keyframes g1{{0%,.7%{{opacity:.55}}.8%,100%{{opacity:0}}}}@keyframes g2{{0%,.75%{{opacity:0}}.8%,1.5%{{opacity:.55}}1.6%,100%{{opacity:0}}}}.on{{animation:on {cycle}s step-end infinite}}.g1{{opacity:0;animation:g1 {cycle}s linear infinite}}.g2{{opacity:0;animation:g2 {cycle}s linear infinite}}")
+        x -= {"start": 0, "middle": .5, "end": 1}[at] * width(text, size, face, track)
+        f = FACES[face]
+        for i, c in enumerate(text):
+            st = f'style="animation-delay:{n(delay + i * .09)}s"'
+            self.out.append(self.t(x, y, c, size, fill, face, attrs=f'class="on" {st}' if c.isdigit() else ""))
+            if c.isdigit():
+                for q in ("g1", "g2"):
+                    self.out.append(self.t(x, y, str(self.rnd.randrange(10)), size, fill, face, attrs=f'class="{q}" {st}'))
+            x += (f["g"][c][0] + track + f["kern"].get(text[i:i + 2], 0)) * size / 1000
+
+    # ---- file -------------------------------------------------------------------------
     def save(self):
         glyphs = "".join(f'<path id="{k}" d="{d}"/>' for k, d in sorted(self.used.items()))
         css = "".join(self.css) + "@media(prefers-reduced-motion:reduce){*{animation:none!important}}"

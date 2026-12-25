@@ -174,10 +174,9 @@ def main() -> None:
             history[name]["id"] = repo["id"]
     HISTORY_FILE.write_text(json.dumps(history, indent=2, sort_keys=True, ensure_ascii=False), encoding="utf-8", newline="\n")
 
-    size, used = Counter(), Counter()
+    size = Counter()
     for f in rows:
         size.update(f["languages"])
-        used.update(f["languages"].keys())
     hours, weekdays = [0] * 24, [0] * 7
     for f in rows:
         for t in f["times"]:
@@ -194,9 +193,9 @@ def main() -> None:
     views, clones = total(history, "views"), total(history, "clones")
     p = {
         "updated": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M"),
-        "repos": len(rows), "public": len(public),
+        "public": (api(f"/users/{USER}") or {}).get("public_repos") or len(public),
         "lines": sum(round(b / BYTES_PER_LINE.get(k, 33)) for k, b in size.items()),
-        "languages": [[k, b, used[k]] for k, b in size.most_common()],
+        "languages": [[k, b] for k, b in size.most_common()],
         "stars": sum(f["repo"]["stargazers_count"] for f in rows),
         "forks": sum(f["repo"]["forks_count"] for f in rows),
         "downloads": sum(f["downloads"] for f in public),
@@ -209,7 +208,7 @@ def main() -> None:
         },
     }
     if old and not sees_private:  # a token without access to private repositories must not shrink the totals
-        for k in ("repos", "lines", "languages", "hours", "weekdays"):
+        for k in ("lines", "languages", "hours", "weekdays"):
             p[k] = old[k]
     PROFILE_FILE.write_text(json.dumps(p, indent=1, ensure_ascii=False), encoding="utf-8", newline="\n")
 
@@ -224,17 +223,17 @@ def main() -> None:
         f"| Since {since} | {views[0]:,} | {views[1]:,} | {clones[0]:,} | {clones[1]:,} |", "",
         "| Most viewed, last 14 days | Views | Unique |", "|---|---:|---:|",
         *[f"| [`{n}`](https://github.com/{USER}/{n}) | {c:,} | {u:,} |" for c, u, n in top if c], "",
-        f"<sub>GitHub keeps traffic for 14 days only, so a daily job adds it up in <a href=\"data/traffic_history.json\"><code>data/traffic_history.json</code></a>. Unique visitors are counted per day. Updated {p['updated']} UTC.</sub>", "",
+        f"<sub>The same daily job writes this table. Unique visitors are counted per day. Updated {p['updated']} UTC.</sub>", "",
         "</details>",
     ]
-    alt = (f"{p['repos']} projects on GitHub, about {short(p['lines'])} lines of code, {len(p['languages'])} languages, {p['stars']} stars, "
+    alt = (f"500K+ projects. On GitHub: {p['public']} public repos, about {short(p['lines'])} lines of code, {len(p['languages'])} languages, {p['stars']} stars, "
            f"{short(p['downloads'])} release downloads, {short(p['views'])} repository views, {short(p['clones'])} clones")
     text = README_FILE.read_text(encoding="utf-8")
     new = block(text, "STATS", "\n".join(table))
     new = re.sub(r'(src="img/panels/counters\.svg"[^>]*? alt=")[^"]*', lambda m: m.group(1) + alt, new)
     if new != text:
         README_FILE.write_text(new, encoding="utf-8", newline="\n")
-    print(f"{p['repos']} repositories ({p['public']} public), {short(p['lines'])} lines, {len(p['languages'])} languages, "
+    print(f"{p['public']} public repositories, {short(p['lines'])} lines, {len(p['languages'])} languages, "
           f"{p['stars']} stars, {sum(p['days'].values())} contributions, {sum(hours)} commits by hour")
     if public and not any(f["views"] for f in public):
         sys.exit("The token can't read traffic, nothing was added to the history today")

@@ -2,7 +2,7 @@
 """Draws every picture on the profile page into img/panels. Run update_stats.py first for fresh numbers.
 
     python scripts/draw.py            all panels
-    python scripts/draw.py hero city  only these
+    python scripts/draw.py galaxy hours  only these
 """
 import importlib
 import json
@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
-PANELS = ["hero", "counters", "about", "signal", "pinout", "swipe", "ruler", "city", "cluster", "meters", "clock", "traffic", "keyboard", "stack", "cards", "footer"]
+PANELS = ["chips", "counters", "titles", "about", "ruler", "stack", "galaxy", "hours", "orbits", "vitals", "traffic", "cards"]
 
 
 def main():
