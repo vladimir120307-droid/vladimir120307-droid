@@ -672,7 +672,7 @@ Order books, risk checks, copy trading and backtests that try hard not to lie. L
 | [`mimic`](https://github.com/vladimir120307-droid/mimic) | 21 | 17 |
 | [`glaz-dyavola`](https://github.com/vladimir120307-droid/glaz-dyavola) | 18 | 1 |
 
-<sub>GitHub keeps traffic for 14 days only, so a daily job adds it up in <a href="data/traffic_history.json"><code>data/traffic_history.json</code></a>. Unique visitors are counted per day. Updated 2026-12-25 06:53 UTC.</sub>
+<sub>GitHub keeps traffic for 14 days only, so a daily job adds it up in <a href="data/traffic_history.json"><code>data/traffic_history.json</code></a>. Unique visitors are counted per day. Updated 2026-12-25 07:04 UTC.</sub>
 
 </details>
 <!-- STATS:END -->
