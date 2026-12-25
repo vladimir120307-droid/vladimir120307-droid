@@ -39,9 +39,11 @@ jobs:
         run: python scripts/update_stats.py
 
       - name: Redraw the panels
+        if: ${{ !cancelled() }}  # the traffic collected above is saved even if a drawing fails
         run: python scripts/draw.py
 
       - name: Commit & push if changed
+        if: ${{ !cancelled() }}
         run: |
           git config user.name  "stats-bot"
           git config user.email "stats-bot@users.noreply.github.com"

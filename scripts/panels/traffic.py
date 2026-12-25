@@ -20,7 +20,7 @@ def draw(d):
     first = date.fromisoformat(min(views))
     last = min(date.fromisoformat(max(views)), datetime.now(timezone.utc).date() - timedelta(days=1))  # today is not over yet
     span = [first + timedelta(days=i) for i in range((last - first).days + 1)]
-    title = f"{sum(views.values()):,} repository views since {first:%B}"
+    title = f"{sum(views.values()):,} repository views since {first:%B %Y}"
     sub = "A day at a time across my public repositories, collected by a daily job."
     out = []
     for small in (False, True):
@@ -54,11 +54,12 @@ def draw(d):
             p.text(lx, y - 9, name, 12.5, "silk")
             p += f'<path d="M{n(lx - 24)} {n(y - 13)}h16" stroke="{c}" stroke-width="3" stroke-linecap="round"/>'
             lx -= 44
-        month = None
+        month, free = None, 0
         for i, s in enumerate(span):
             if s.month != month:
                 month = s.month
-                if i and X(i) < x1 - 20:
+                if i and free < X(i) < x1 - 20:
                     p.text(X(i), y + h + 21, f"{s:%b}", 12, "silk2")
+                    free = X(i) + 25
         out.append(p.save())
     return out

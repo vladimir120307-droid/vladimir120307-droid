@@ -2,7 +2,7 @@
 import math
 from datetime import date
 
-from .kit import C, Panel, n
+from .kit import C, Panel, active_days, n
 
 
 def runs(days):
@@ -50,7 +50,7 @@ def gauge(p, i, cx, cy, r, v, top, marks, big, label, note):
 
 def draw(d):
     days = d["days"]
-    active = sum(1 for v in days.values() if v)
+    active = active_days(days)
     (cur, since, _), (best, a, b) = runs(days)
     title = f"{active} active days in a year, {best} of them in a row"
     sub = "The contribution calendar again, read like a dashboard."

@@ -124,3 +124,8 @@ class Panel:
         OUT.mkdir(parents=True, exist_ok=True)
         (OUT / f"{self.name}.svg").write_text(svg, encoding="utf-8", newline="\n")
         return len(svg)
+
+
+def active_days(days):
+    """Days with a contribution among the last 365. The calendar starts on a Sunday, so it is a few days longer."""
+    return sum(1 for _, v in sorted(days.items())[-365:] if v)

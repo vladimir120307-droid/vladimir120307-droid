@@ -1,7 +1,7 @@
 """Languages as level meters. Each lamp stands for twice the code of the one before it."""
 import math
 
-from .kit import C, Panel, n
+from .kit import C, Panel, n, width
 
 LINE = {"Python": 35, "JavaScript": 30, "TypeScript": 32, "Rust": 35, "Go": 30, "C": 28, "C++": 30, "Java": 35, "Dart": 32, "C#": 35, "HTML": 50, "CSS": 35, "Shell": 28,
         "Ruby": 28, "Swift": 35, "Kotlin": 35, "Dockerfile": 30, "PowerShell": 35}
@@ -39,7 +39,7 @@ def draw(d):
             x = (28 if small else 40) + c * 408
             y = y0 + r * pitch
             fs = 13.5 if small else 12.5
-            p.text(x, y + 10, name, fs, "silk")
+            p.text(x, y + 10, name, min(fs, fs * (108 if small else 100) / width(name, fs)), "silk")
             lx = x + (114 if small else 106)
             k = lamps(b)
             for j in range(top):

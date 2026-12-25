@@ -30,7 +30,7 @@
   <img src="img/panels/counters.svg" width="100%" alt="72 projects on GitHub, about 1.1M lines of code, 26 languages, 98 stars, 9.2k release downloads, 29.6k repository views, 14.4k clones">
 </picture>
 
-<p align="center"><sub>Counted every day across <b>all</b> my non-fork repos on GitHub, public and private.</sub></p>
+<p align="center"><sub>Counted every day. Projects, lines and languages cover <b>all</b> my non-fork repos on GitHub, public and private. Views, clones and downloads cover the public ones.</sub></p>
 
 ---
 
@@ -65,7 +65,7 @@
   <a href="https://vladimir120307-droid.github.io/esp32-firmware-audit/"><img src="img/demo/esp32-firmware-audit.webp" width="415" alt="esp32-firmware-audit: The report on an ESP32 firmware image"></a>
 </p>
 
-- **[boardcase](https://vladimir120307-droid.github.io/boardcase/)** ([code](https://github.com/vladimir120307-droid/boardcase)): drop a KiCad board in and get a printable case that fits it. 45 of 48 public boards pass every check. *TypeScript, three.js, Manifold in WebAssembly.*
+- **[boardcase](https://vladimir120307-droid.github.io/boardcase/)** ([code](https://github.com/vladimir120307-droid/boardcase)): drop a KiCad board in and get a printable case that fits it. 45 of 48 public boards pass every check in software. *TypeScript, three.js, Manifold in WebAssembly.*
 - **[can-log-explorer](https://vladimir120307-droid.github.io/can-log-explorer/)** ([code](https://github.com/vladimir120307-droid/can-log-explorer)): opens BLF, ASC, TRC, candump and CSV logs and decodes them with a DBC. 94,585 signal values checked, all matching python-can and cantools. *Rust compiled to WebAssembly, React.*
 - **[edger-vision](https://vladimir120307-droid.github.io/edger-vision/)** ([code](https://github.com/vladimir120307-droid/edger-vision)): finds the edges of a sawn board, picks the cuts worth the most and tells the PLC. Tested on simulated pictures. *Python, OpenCV, Modbus TCP.*
 - **[esp32-firmware-audit](https://vladimir120307-droid.github.io/esp32-firmware-audit/)** ([code](https://github.com/vladimir120307-droid/esp32-firmware-audit)): lists what an EN 18031 or Cyber Resilience Act assessment would flag. 29 checks, each with a fix. *Python, SBOM in CycloneDX, findings in SARIF.*
@@ -167,7 +167,7 @@ There's also a [gallery of screens turned into code](https://vladimir120307-droi
 - **OSINT / scraping**: 65+ regex secret patterns, Russian registries (EGRUL/FSSP), VK/Telegram/Yandex, MCP server integration
 - **Agents & tools**: MCP servers · tool calling · structured outputs
 - **Local inference**: ONNX Runtime · sentence-transformers · hnswlib
-- **Explainable scoring**: gradient boosting with transparent rules, SHAP, ablation, fairness checks
+- **Explainable scoring**: gradient boosting with transparent rules, permutation importance, ablation, fairness checks
 - **See it**: [`mneme`](https://github.com/vladimir120307-droid/mneme) · [`mimic`](https://github.com/vladimir120307-droid/mimic) · [`gov-subsidy-scoring`](https://github.com/vladimir120307-droid/gov-subsidy-scoring) · [`invision-u-scoring`](https://github.com/vladimir120307-droid/invision-u-scoring)
 
 </td>
@@ -181,7 +181,7 @@ There's also a [gallery of screens turned into code](https://vladimir120307-droi
 - **On-chain bots**: Solana AI portfolio manager, autonomous trade execution
 - **Wallets**: multi-chain Flutter wallet with biometric auth, hardware wallet integration (Ledger / Trezor)
 - **Stablecoin / yield strategies, on-chain analytics**
-- **Solana programs**: an Anchor program checks every rebalance on chain (agent key, emergency stop, frequency, allocation limits)
+- **Solana programs**: an Anchor vault whose rebalance instruction checks the agent key, emergency stop, frequency and allocation limits
 - **Client libraries**: Hyperliquid SDK · solders · Solana web3.js · web3dart
 - **See it**: [`solana-ai-portfolio-manager`](https://github.com/vladimir120307-droid/solana-ai-portfolio-manager)
 
@@ -231,7 +231,7 @@ There's also a [gallery of screens turned into code](https://vladimir120307-droi
 - **Pose**: a ring of ArUco markers solved as one rigid object, 0.02° median error on 1,400 rendered frames
 - **Measurement**: edges traced end to end and refined to a fraction of a pixel, typically 0.14 mm off on simulated boards
 - **Decision**: the cuts worth the most for an order list, 2.6% better than taking the best piece first
-- **To the machine**: from two cameras to blade positions in about half a second
+- **To the machine**: from two simulated pictures to blade positions in about half a second
 - **Libraries**: OpenCV · NumPy · SciPy · Shapely · ONNX Runtime
 - **See it**: [`edger-vision`](https://github.com/vladimir120307-droid/edger-vision) · [`aruco-alignment-demo`](https://github.com/vladimir120307-droid/aruco-alignment-demo)
 
@@ -291,7 +291,7 @@ There's also a [gallery of screens turned into code](https://vladimir120307-droi
 ### 🦀 Systems & Performance
 - **Rust**: tokio · axum · tonic · hyper · Arrow and Parquet · rustfft · criterion · proptest
 - **C++20**: lock-free queues · order books · pybind11 · OpenMP
-- **Go**: gRPC · protobuf · concurrent CLIs with cobra
+- **Go**: net/rpc · concurrent CLIs with cobra
 - **WebAssembly**: the same Rust reader in a web page and on the command line
 - **Measured**: 3.9 ns for a queue push and pop · 21 ns to decode a message · 275 ns to cancel an order
 - **Big files**: a CAN log with 10 million frames opens in 2.5 seconds
@@ -303,19 +303,19 @@ There's also a [gallery of screens turned into code](https://vladimir120307-droi
 <td width="50%" valign="top">
 
 ### 📶 Wireless & Sensing
-- **WiFi CSI and UWB**: presence and motion without cameras, ESP32 nodes, DWM3000 anchors
+- **WiFi CSI**: presence and motion without cameras on ESP32 nodes (alpha), DWM3000 UWB anchors next
 - **Bluetooth LE**: standard GATT sensors, RMSSD, signal loss, reconnect with backoff
 - **NFC and smart cards**: PC/SC readers, tag diagnostics
 - **Long range**: LoRaWAN · NB-IoT · MQTT over bad links
-- **Signal work**: FFT, filters and inference on a Rust server
+- **Signal work**: FFT, filters and a rule-based presence detector in Rust
 - **See it**: [`wavesight`](https://github.com/vladimir120307-droid/wavesight) · [`flutter-ble-heart-rate`](https://github.com/vladimir120307-droid/flutter-ble-heart-rate)
 
 </td>
 <td width="50%" valign="top">
 
 ### 🧮 Maths, Statistics & Simulation
-- **Exact odds**: slots · baccarat · roulette · blackjack · side bets fitted to a target return
-- **Monte Carlo**: every exact number checked by simulation
+- **Exact odds**: slots · baccarat · roulette · blackjack dealer results · side bets fitted to a target return
+- **Monte Carlo**: exact results cross-checked by simulation
 - **Honest tests**: walk-forward · placebo strategies · survivorship · real costs
 - **Optimization**: cutting plans · dynamic programming · parameter search
 - **Tools**: NumPy · SciPy · SymPy · mpmath · scikit-learn
@@ -373,8 +373,8 @@ There's also a [gallery of screens turned into code](https://vladimir120307-droi
 | 800 ns | parse a live market data frame | private C++20 trading engine, live Binance data |
 | 6 µs | socket to trading decision, median | same |
 | 31 ms | copy a trade to a follower, median | [`trade-copier-engine`](https://github.com/vladimir120307-droid/trade-copier-engine), 600 accounts on a simulated broker |
-| 0.5 s | two cameras to the saw blades | [`edger-vision`](https://github.com/vladimir120307-droid/edger-vision), simulated pictures |
-| 2 s | a killed kiosk page is back on screen | [`kiosk-launcher`](https://github.com/vladimir120307-droid/kiosk-launcher), tested on a real Windows desktop |
+| 0.5 s | two pictures to the cuts | [`edger-vision`](https://github.com/vladimir120307-droid/edger-vision), simulated pictures |
+| 1.7 s | a killed kiosk page is back on screen | [`kiosk-launcher`](https://github.com/vladimir120307-droid/kiosk-launcher), tested on a real Windows desktop |
 | 2.5 s | open a CAN log with 10 million frames | [`can-log-explorer`](https://github.com/vladimir120307-droid/can-log-explorer) |
 
 </details>
@@ -489,10 +489,10 @@ Order books, risk checks, copy trading and backtests that try hard not to lie. L
 ### ⚡ Systems & Networking
 
 <p align="center">
-  <a href="https://github.com/vladimir120307-droid/wavesight"><img src="img/panels/card-wavesight.svg" width="415" alt="wavesight: Senses presence and motion through WiFi and UWB signals. ESP32 nodes, a Rust server, no cameras."></a>
+  <a href="https://github.com/vladimir120307-droid/wavesight"><img src="img/panels/card-wavesight.svg" width="415" alt="wavesight: Senses presence and motion from WiFi signals, no cameras. ESP32 nodes, a Rust server. Alpha, UWB is next."></a>
   <a href="https://github.com/vladimir120307-droid/glaz-dyavola"><img src="img/panels/card-glaz-dyavola.svg" width="415" alt="glaz-dyavola: OSINT toolkit: registries, WHOIS, attack surface and 65+ patterns for leaked secrets."></a>
-  <a href="https://github.com/vladimir120307-droid/distributed-task-scheduler"><img src="img/panels/card-distributed-task-scheduler.svg" width="415" alt="distributed-task-scheduler: Go scheduler over gRPC: consistent hashing, leader election, DAG jobs, retries."></a>
-  <a href="https://github.com/vladimir120307-droid/netprobe"><img src="img/panels/card-netprobe.svg" width="415" alt="netprobe: Network diagnostics in one Go binary: ports, latency, DNS, HTTP, traceroute, discovery."></a>
+  <a href="https://github.com/vladimir120307-droid/distributed-task-scheduler"><img src="img/panels/card-distributed-task-scheduler.svg" width="415" alt="distributed-task-scheduler: Go scheduler over net/rpc: consistent hashing, leader election, DAG jobs, retries."></a>
+  <a href="https://github.com/vladimir120307-droid/netprobe"><img src="img/panels/card-netprobe.svg" width="415" alt="netprobe: Network diagnostics in one Go binary: ports, latency, DNS, HTTP, host discovery."></a>
 </p>
 
 ### 🔧 Embedded, Vision & Protocols
@@ -501,7 +501,7 @@ Order books, risk checks, copy trading and backtests that try hard not to lie. L
   <a href="https://github.com/vladimir120307-droid/esp32-fleet-telemetry"><img src="img/panels/card-esp32-fleet-telemetry.svg" width="415" alt="esp32-fleet-telemetry: Firmware, signed uploads, server, dashboard. 40 simulated devices, 24 h with outages, nothing lost."></a>
   <a href="https://github.com/vladimir120307-droid/serial-protocol-analyzer"><img src="img/panels/card-serial-protocol-analyzer.svg" width="415" alt="serial-protocol-analyzer: Takes a capture of an unknown protocol and finds the frames, length, checksum and fields."></a>
   <a href="https://github.com/vladimir120307-droid/aruco-alignment-demo"><img src="img/panels/card-aruco-alignment-demo.svg" width="415" alt="aruco-alignment-demo: Guides a tool into place with a ring of markers. Median error 0.02° on 1,400 rendered frames."></a>
-  <a href="https://github.com/vladimir120307-droid/flutter-ble-heart-rate"><img src="img/panels/card-flutter-ble-heart-rate.svg" width="415" alt="flutter-ble-heart-rate: Bluetooth heart rate straps in Flutter: zones, HRV, signal loss and reconnects."></a>
+  <a href="https://github.com/vladimir120307-droid/flutter-ble-heart-rate"><img src="img/panels/card-flutter-ble-heart-rate.svg" width="415" alt="flutter-ble-heart-rate: Heart rate over Bluetooth LE in Flutter: zones, HRV, signal loss, reconnects. Tested with a simulated strap."></a>
 </p>
 
 ### 📈 Trading & FinTech
@@ -517,11 +517,11 @@ Order books, risk checks, copy trading and backtests that try hard not to lie. L
 
 <p align="center">
   <a href="https://github.com/vladimir120307-droid/mneme"><img src="img/panels/card-mneme.svg" width="415" alt="mneme: A local AI agent that remembers you between sessions, on top of any language model."></a>
-  <a href="https://github.com/vladimir120307-droid/solana-ai-portfolio-manager"><img src="img/panels/card-solana-ai-portfolio-manager.svg" width="415" alt="solana-ai-portfolio-manager: An agent proposes rebalances, an Anchor program checks each one on chain. Hackathon project."></a>
-  <a href="https://github.com/vladimir120307-droid/web-data-pipeline"><img src="img/panels/card-web-data-pipeline.svg" width="415" alt="web-data-pipeline: A scraper that resumes, validates and never downloads the same page twice."></a>
-  <a href="https://github.com/vladimir120307-droid/email-deliverability-checker"><img src="img/panels/card-email-deliverability-checker.svg" width="415" alt="email-deliverability-checker: Reads a domain's DNS and says exactly what to fix so mail stops landing in spam."></a>
+  <a href="https://github.com/vladimir120307-droid/solana-ai-portfolio-manager"><img src="img/panels/card-solana-ai-portfolio-manager.svg" width="415" alt="solana-ai-portfolio-manager: An AI agent rebalances through Jupiter. An Anchor program defines the on-chain limits. Hackathon project."></a>
+  <a href="https://github.com/vladimir120307-droid/web-data-pipeline"><img src="img/panels/card-web-data-pipeline.svg" width="415" alt="web-data-pipeline: A scraper that resumes, validates and doesn't download unchanged pages again."></a>
+  <a href="https://github.com/vladimir120307-droid/email-deliverability-checker"><img src="img/panels/card-email-deliverability-checker.svg" width="415" alt="email-deliverability-checker: Reads a domain's DNS and says exactly what to fix when mail lands in spam."></a>
   <a href="https://github.com/vladimir120307-droid/slot-math-demo"><img src="img/panels/card-slot-math-demo.svg" width="415" alt="slot-math-demo: The exact return of a slot game, part by part, cross-checked with Monte Carlo."></a>
-  <a href="https://github.com/vladimir120307-droid/table-games-math"><img src="img/panels/card-table-games-math.svg" width="415" alt="table-games-math: Exact odds for baccarat, roulette and blackjack, and a side bet fitted to a target return."></a>
+  <a href="https://github.com/vladimir120307-droid/table-games-math"><img src="img/panels/card-table-games-math.svg" width="415" alt="table-games-math: Exact odds for baccarat and roulette, blackjack dealer results, and a side bet fitted to a target return."></a>
 </p>
 
 <details>
@@ -534,12 +534,12 @@ Order books, risk checks, copy trading and backtests that try hard not to lie. L
 | [`yandex-music-downloader`](https://github.com/vladimir120307-droid/yandex-music-downloader) | Python + Chrome Ext | Music and video from Yandex Music, YouTube, SoundCloud, VK and 1800+ other sites |
 | [`mimic`](https://github.com/vladimir120307-droid/mimic) | Python / C++ | Record screen → working code. Flutter, HTML, React with Material 3 + Tailwind |
 | [`glaz-dyavola`](https://github.com/vladimir120307-droid/glaz-dyavola) | Python | OSINT toolkit with Russian registries, VK, Telegram and 65+ secret patterns |
-| [`wavesight`](https://github.com/vladimir120307-droid/wavesight) | Rust | WiFi & UWB sensing platform — presence, motion, breath without cameras |
+| [`wavesight`](https://github.com/vladimir120307-droid/wavesight) | Rust | WiFi & UWB sensing platform in alpha — presence and motion without cameras, breath and UWB on the roadmap |
 | [`mneme`](https://github.com/vladimir120307-droid/mneme) | Python | Local-first AI agent with long-term memory on top of any LLM |
 | [`epson-l3250-reset`](https://github.com/vladimir120307-droid/epson-l3250-reset) | PowerShell | Resets the waste ink counter of an Epson L3250 over the network |
 | [`joker`](https://github.com/vladimir120307-droid/joker) | JavaScript | Browser extension and app that keep a page from noticing you switched to another window or tab |
 | [`netprobe`](https://github.com/vladimir120307-droid/netprobe) | Go | Network diagnostics in one binary |
-| [`kiosk-launcher`](https://github.com/vladimir120307-droid/kiosk-launcher) | C# / WebView2 | One web page fullscreen on Windows, brought back whatever happens |
+| [`kiosk-launcher`](https://github.com/vladimir120307-droid/kiosk-launcher) | C# / WebView2 | One web page fullscreen on Windows, brought back if it's closed, killed or frozen |
 
 #### 🤖 Algorithmic Trading Bots
 | Project | Stack | Description |
@@ -566,7 +566,7 @@ Order books, risk checks, copy trading and backtests that try hard not to lie. L
 | `trading-command-center` 🔒 | Python, React | Centralized dashboard for all trading bots |
 | [`realtime-market-dashboard`](https://github.com/vladimir120307-droid/realtime-market-dashboard) | Docs | Design of a real-time market dashboard: exchanges, indicators, portfolio |
 | [`solana-ai-portfolio-manager`](https://github.com/vladimir120307-droid/solana-ai-portfolio-manager) | TypeScript / Rust | Autonomous DeFi portfolio manager on Solana |
-| [`distributed-task-scheduler`](https://github.com/vladimir120307-droid/distributed-task-scheduler) | Go | gRPC, consistent hashing, leader election, DAG jobs |
+| [`distributed-task-scheduler`](https://github.com/vladimir120307-droid/distributed-task-scheduler) | Go | net/rpc, consistent hashing, leader election, DAG jobs |
 
 #### 📱 Applications
 | Project | Stack | Description |
@@ -596,10 +596,10 @@ Order books, risk checks, copy trading and backtests that try hard not to lie. L
 | Project | Stack | Description |
 |---------|-------|-------------|
 | [`web-data-pipeline`](https://github.com/vladimir120307-droid/web-data-pipeline) | Python | Resumable, validated, polite scraping |
-| [`email-deliverability-checker`](https://github.com/vladimir120307-droid/email-deliverability-checker) | Python | What to fix in DNS so mail stops landing in spam |
+| [`email-deliverability-checker`](https://github.com/vladimir120307-droid/email-deliverability-checker) | Python | What to fix in DNS when mail lands in spam |
 | [`appsec-saas-assessment-kit`](https://github.com/vladimir120307-droid/appsec-saas-assessment-kit) | Docs | Method, templates and a sample report for SaaS security assessments |
 | [`slot-math-demo`](https://github.com/vladimir120307-droid/slot-math-demo) | Python | Exact return of a slot game, checked with Monte Carlo |
-| [`table-games-math`](https://github.com/vladimir120307-droid/table-games-math) | Python | Baccarat, roulette, blackjack and a side bet of my own |
+| [`table-games-math`](https://github.com/vladimir120307-droid/table-games-math) | Python | Baccarat, roulette, blackjack dealer results and a side bet of my own |
 | [`gov-subsidy-scoring`](https://github.com/vladimir120307-droid/gov-subsidy-scoring) | Python / Streamlit | Ranking of 2,908 agricultural producers from 36,651 subsidy records, hackathon project |
 | [`invision-u-scoring`](https://github.com/vladimir120307-droid/invision-u-scoring) | Python / Streamlit | Admissions scoring with an explanation for every score |
 
@@ -672,7 +672,7 @@ Order books, risk checks, copy trading and backtests that try hard not to lie. L
 | [`mimic`](https://github.com/vladimir120307-droid/mimic) | 21 | 17 |
 | [`glaz-dyavola`](https://github.com/vladimir120307-droid/glaz-dyavola) | 18 | 1 |
 
-<sub>GitHub keeps traffic for 14 days only, so a daily job adds it up in <a href="data/traffic_history.json"><code>data/traffic_history.json</code></a>. Unique visitors are counted per day. Updated 2026-12-25 07:04 UTC.</sub>
+<sub>GitHub keeps traffic for 14 days only, so a daily job adds it up in <a href="data/traffic_history.json"><code>data/traffic_history.json</code></a>. Unique visitors are counted per day. Updated 2026-12-25 07:13 UTC.</sub>
 
 </details>
 <!-- STATS:END -->

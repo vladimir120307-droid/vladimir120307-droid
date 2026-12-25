@@ -1,5 +1,5 @@
 """Live totals on seven-segment displays."""
-from .kit import C, Panel, n
+from .kit import C, Panel, active_days, n
 
 SEG = {"a": "M1.6 0H8.4", "b": "M10 1.6V8.4", "c": "M10 11.6V18.4", "d": "M1.6 20H8.4", "e": "M0 11.6V18.4", "f": "M0 1.6V8.4", "g": "M1.6 10H8.4"}
 ON = {"0": "abcdef", "1": "bc", "2": "abged", "3": "abgcd", "4": "fgbc", "5": "afgcd", "6": "afgedc", "7": "abc", "8": "abcdefg", "9": "abcdfg"}
@@ -24,8 +24,8 @@ def draw(d):
     items = [
         ("GitHub projects", d["repos"]), ("languages", len(d["languages"])), ("~ lines of code", round(d["lines"], -4)),
         ("contributions/year", sum(d["days"].values())), ("stars", d["stars"]), ("forks", d["forks"]),
-        ("release downloads", d["downloads"]), ("repository views", d["views"]), ("unique visitors", d["visitors"]),
-        ("repository clones", d["clones"]), ("unique cloners", d["cloners"]), ("active days/year", sum(1 for v in d["days"].values() if v)),
+        ("release downloads", d["downloads"]), ("repository views", d["views"]), ("visitors, daily sum", d["visitors"]),
+        ("repository clones", d["clones"]), ("cloners, daily sum", d["cloners"]), ("active days/year", active_days(d["days"])),
     ]
     out = []
     for small in (False, True):

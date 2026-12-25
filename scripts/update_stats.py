@@ -12,6 +12,7 @@ Then:         python scripts/draw.py
 """
 from __future__ import annotations
 
+import http.client
 import json
 import os
 import re
@@ -56,18 +57,22 @@ def call(url: str, body: dict | None = None) -> object:
         },
     )
     for attempt in range(4):
+        wait = 2 ** attempt
         try:
             with urllib.request.urlopen(req, timeout=40) as r:
                 return json.loads(r.read())
         except urllib.error.HTTPError as e:
-            if e.code in (403, 404, 409):
+            limited = e.code == 429 or e.code == 403 and b"rate limit" in e.read().lower()
+            if e.code in (403, 404, 409, 451) and not limited:
                 return None
-            if e.code < 500 or attempt == 3:
+            if attempt == 3 or e.code < 500 and not limited:
                 raise
-        except urllib.error.URLError:
+            if limited:  # an empty answer here would publish totals that are too small
+                wait = min(int(e.headers.get("Retry-After") or 60), 300)
+        except (OSError, http.client.HTTPException, json.JSONDecodeError):
             if attempt == 3:
                 raise
-        time.sleep(2 ** attempt)
+        time.sleep(wait)
     return None
 
 
@@ -156,9 +161,17 @@ def main() -> None:
     public = [f for f in rows if not f["repo"]["private"]]
     sees_private = len(public) < len(rows)
 
-    for f in public:
+    known = {kinds["id"]: name for name, kinds in history.items() if "id" in kinds}
+    for f in rows:
+        repo = f["repo"]
+        name = f"private/{repo['id']}" if repo["private"] else repo["full_name"]
+        was = known.get(repo["id"], repo["full_name"])
+        if was != name and was in history and name not in history:  # renamed or made private: move the numbers
+            history[name] = history.pop(was)
         for kind in ("views", "clones"):
-            add_traffic(history, f["repo"]["full_name"], kind, f[kind])
+            add_traffic(history, name, kind, f[kind])
+        if name in history:
+            history[name]["id"] = repo["id"]
     HISTORY_FILE.write_text(json.dumps(history, indent=2, sort_keys=True, ensure_ascii=False), encoding="utf-8", newline="\n")
 
     size, used = Counter(), Counter()
@@ -172,9 +185,10 @@ def main() -> None:
             hours[d.hour] += 1
             weekdays[d.weekday()] += 1
 
-    first = (date.today() - timedelta(days=370)).isoformat()
+    fresh = calendar()
+    first = min(fresh, default=(date.today() - timedelta(days=370)).isoformat())
     days = {d: n for d, n in (old.get("days") or {}).items() if d >= first}
-    for d, n in calendar().items():
+    for d, n in fresh.items():
         days[d] = max(n, days.get(d, 0))
 
     views, clones = total(history, "views"), total(history, "clones")
@@ -222,6 +236,8 @@ def main() -> None:
         README_FILE.write_text(new, encoding="utf-8", newline="\n")
     print(f"{p['repos']} repositories ({p['public']} public), {short(p['lines'])} lines, {len(p['languages'])} languages, "
           f"{p['stars']} stars, {sum(p['days'].values())} contributions, {sum(hours)} commits by hour")
+    if public and not any(f["views"] for f in public):
+        sys.exit("The token can't read traffic, nothing was added to the history today")
 
 
 if __name__ == "__main__":

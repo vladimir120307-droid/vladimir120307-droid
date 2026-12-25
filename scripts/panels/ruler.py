@@ -11,8 +11,8 @@ ITEMS = [
     (800e-9, "800 ns", "parse a live market data frame", "C++20"),
     (6e-6, "6 µs", "from socket to trading decision", "C++20"),
     (31e-3, "31 ms", "copy a trade to a follower", "Python"),
-    (.5, "0.5 s", "from two cameras to the saw blades", "Python"),
-    (2, "2 s", "a killed kiosk page is back on screen", "C#"),
+    (.5, "0.5 s", "from two pictures to the cuts", "Python"),
+    (1.7, "1.7 s", "a killed kiosk page is back on screen", "C#"),
     (2.5, "2.5 s", "open a CAN log with 10 million frames", "Rust, WASM"),
 ]
 TICKS = ["1 ns", "10", "100", "1 µs", "10", "100", "1 ms", "10", "100", "1 s", "10 s"]
@@ -20,7 +20,7 @@ TICKS = ["1 ns", "10", "100", "1 µs", "10", "100", "1 ms", "10", "100", "1 s", 
 
 def draw(_):
     title = "Nine orders of magnitude, all measured"
-    sub = "Times from my own projects, from one queue operation to a sawmill cut."
+    sub = "Times from my own projects, from one queue operation to planning a sawmill cut."
     desc = "; ".join(f"{b}: {c} ({d})" for _, b, c, d in ITEMS)
     p = Panel("ruler", 880, 412, title, desc)
     p.board()

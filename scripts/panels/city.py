@@ -5,7 +5,7 @@ The stars in the sky are the stars on my repositories, one for one.
 import random
 from datetime import date, timedelta
 
-from .kit import C, Panel, n
+from .kit import C, Panel, n, width
 
 SHADES = ["#2f1a68", "#281558", "#35206f", "#241250"]
 
@@ -22,10 +22,11 @@ def weeks(days):
     return rows
 
 
-def street(p, rows, x0, ground, pitch, rng, groups, best):
+def street(p, rows, x0, ground, pitch, rng, groups, room):
     """One row of buildings. Returns roof heights for placing stars."""
     roofs, bodies, lots, detail = [], ["", "", "", ""], "", ""
-    ww, wh, gx, gy = 2.5, 2.7, 1.1, 1.35
+    floor = min(4.05, (room - 5) / max(1, -(-max(k for _, k in rows) // 4)))  # a very busy week gets lower floors, not a roof in the text
+    ww, wh, gx, gy = min(2.5, (pitch - 7.1) / 4), floor * 2 / 3, 1.1, floor / 3
     bw = 4 * ww + 3 * gx + 2.6
     for i, (start, k) in enumerate(rows):
         x = x0 + i * pitch
@@ -38,7 +39,7 @@ def street(p, rows, x0, ground, pitch, rng, groups, best):
         bodies[(i * 7 + k) % 4] += f"M{n(x)} {ground}v{n(-h)}h{n(bw)}v{n(h)}z"
         for w in range(k):
             fx, fy = w % 4, w // 4
-            groups[rng.randrange(len(groups))].append(f"M{n(x + 1.3 + fx * (ww + gx))} {n(ground - 2.2 - fy * (wh + gy))}h{ww}v-{wh}h-{ww}z")
+            groups[rng.randrange(len(groups))].append(f"M{n(x + 1.3 + fx * (ww + gx))} {n(ground - 2.2 - fy * (wh + gy))}h{n(ww)}v-{n(wh)}h-{n(ww)}z")
         if k > 60:
             detail += f"M{n(x + bw / 2)} {n(ground - h)}v-10"
             p.rule("@keyframes bcn{0%,42%,100%{opacity:.15}8%,30%{opacity:1}}.bcn{animation:bcn 2.6s linear infinite}")
@@ -85,7 +86,7 @@ def draw(d):
         skyline, labels = [], []
         for part, ground in parts:
             p += f'<rect x="0" y="{ground - 190}" width="{W}" height="190" fill="url(#glow)"/>'
-            roofs, bw = street(p, part, 34, ground, pitch, rng, groups, big)
+            roofs, bw = street(p, part, 34, ground, pitch, rng, groups, {336: 246, 346: 210, 566: 166}[ground])
             skyline.append((roofs, ground))
             month = None
             for i, (s, k) in enumerate(part):
@@ -96,7 +97,9 @@ def draw(d):
                     if x < W - 60 and not any(y == ground + 37 and x - a < 34 for a, y, _ in labels):
                         labels.append((x, ground + 37, f"{m:%b}"))
                 if (s, k) == big:
-                    labels.append((34 + i * pitch + bw + 7, ground - (-(-k // 4)) * 4.05 + 4, f"{k} in one week"))
+                    note, x = f"{k} in one week", 34 + i * pitch + bw + 7
+                    long = width(note, 13 if small else 12, "b")
+                    labels.append((x if x + long < W - 10 else x - bw - 14 - long, roofs[i][1] + 9, note))
         p.rule("@keyframes tw{0%,86%,100%{opacity:1}92%{opacity:.35}}.w{animation:tw linear infinite}")
         for i, g in enumerate(groups):
             p += f'<path class="w" d="{"".join(g)}" fill="{C["gold"] if i % 3 else C["gold2"]}" style="animation-duration:{5 + i * 1.3:.1f}s;animation-delay:{-i * 2.1:.1f}s"/>'
