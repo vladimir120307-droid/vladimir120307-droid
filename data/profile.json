@@ -1,27 +1,27 @@
 {
- "updated": "2026-12-26 10:52",
- "public": 41,
- "lines": 1115854,
+ "updated": "2026-12-27 10:59",
+ "public": 47,
+ "lines": 1137091,
  "languages": [
   [
    "Python",
-   23636659
+   23661527
   ],
   [
    "JavaScript",
-   2569698
+   2714097
   ],
   [
    "TypeScript",
-   2503614
+   2618911
   ],
   [
    "C",
-   2315178
+   2361246
   ],
   [
    "C++",
-   1753309
+   1753532
   ],
   [
    "Dart",
@@ -29,15 +29,15 @@
   ],
   [
    "Shell",
-   1114341
+   1120655
   ],
   [
    "HTML",
-   738552
+   778987
   ],
   [
    "Rust",
-   352901
+   638499
   ],
   [
    "Go",
@@ -52,12 +52,12 @@
    181612
   ],
   [
-   "Java",
-   108302
+   "CSS",
+   142386
   ],
   [
-   "CSS",
-   100467
+   "Java",
+   108302
   ],
   [
    "MQL5",
@@ -65,7 +65,7 @@
   ],
   [
    "CMake",
-   60871
+   63063
   ],
   [
    "PowerShell",
@@ -114,13 +114,13 @@
  ],
  "stars": 101,
  "forks": 9,
- "downloads": 9400,
- "views": 30054,
- "visitors": 14004,
- "clones": 15079,
- "cloners": 6831,
+ "downloads": 9561,
+ "views": 30452,
+ "visitors": 14204,
+ "clones": 15554,
+ "cloners": 7095,
  "hours": [
-  75,
+  78,
   37,
   23,
   14,
@@ -132,36 +132,29 @@
   53,
   43,
   64,
-  58,
-  52,
-  58,
+  60,
   61,
-  64,
-  54,
-  49,
-  53,
-  80,
-  91,
-  65,
-  89
+  61,
+  61,
+  67,
+  55,
+  51,
+  60,
+  81,
+  101,
+  69,
+  95
  ],
  "weekdays": [
   137,
   160,
   116,
   109,
-  228,
-  214,
+  248,
+  245,
   136
  ],
  "days": {
-  "2025-12-21": 0,
-  "2025-12-22": 0,
-  "2025-12-23": 0,
-  "2025-12-24": 0,
-  "2025-12-25": 0,
-  "2025-12-26": 0,
-  "2025-12-27": 0,
   "2025-12-28": 0,
   "2025-12-29": 0,
   "2025-12-30": 0,
@@ -524,8 +517,9 @@
   "2026-12-22": 4,
   "2026-12-23": 11,
   "2026-12-24": 16,
-  "2026-12-25": 70,
-  "2026-12-26": 0
+  "2026-12-25": 90,
+  "2026-12-26": 37,
+  "2026-12-27": 0
  },
  "projects": {
   "appsec-saas-assessment-kit": {
@@ -608,10 +602,20 @@
    "language": "JavaScript",
    "downloads": 48
   },
+  "keep-a-qubit": {
+   "stars": 0,
+   "language": "Rust",
+   "downloads": 6
+  },
   "kiosk-launcher": {
    "stars": 0,
    "language": "C#",
    "downloads": 1
+  },
+  "leak-trace": {
+   "stars": 0,
+   "language": "JavaScript",
+   "downloads": 0
   },
   "mimic": {
    "stars": 4,
@@ -633,10 +637,20 @@
    "language": "Go",
    "downloads": 0
   },
+  "plugpull": {
+   "stars": 0,
+   "language": "C",
+   "downloads": 0
+  },
   "powercut-boot": {
    "stars": 0,
    "language": "C",
    "downloads": 4
+  },
+  "readable-later": {
+   "stars": 0,
+   "language": "Rust",
+   "downloads": 8
   },
   "realtime-market-dashboard": {
    "stars": 1,
@@ -683,6 +697,11 @@
    "language": "HTML",
    "downloads": 0
   },
+  "squint": {
+   "stars": 0,
+   "language": "Rust",
+   "downloads": 15
+  },
   "table-games-math": {
    "stars": 0,
    "language": "Python",
@@ -718,6 +737,11 @@
    "language": "Python",
    "downloads": 0
   },
+  "whyflaky": {
+   "stars": 0,
+   "language": "TypeScript",
+   "downloads": 2
+  },
   "wind-tunnel": {
    "stars": 0,
    "language": "TypeScript",
@@ -726,7 +750,7 @@
   "yandex-music-downloader": {
    "stars": 81,
    "language": "JavaScript",
-   "downloads": 9332
+   "downloads": 9462
   }
  }
 }
