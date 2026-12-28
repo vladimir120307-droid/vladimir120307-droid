@@ -42,7 +42,7 @@
 <p>
 <picture>
   <source media="(max-width: 640px)" srcset="img/panels/counters-s.svg">
-  <img src="img/panels/counters.svg" width="100%" align="top" alt="500K+ projects. On GitHub: 47 public repos, about 1.1M lines of code, 27 languages, 101 stars, 9.6k release downloads, 30.5k repository views, 15.6k clones">
+  <img src="img/panels/counters.svg" width="100%" align="top" alt="500K+ projects. On GitHub: 47 public repos, about 1.1M lines of code, 27 languages, 102 stars, 9.7k release downloads, 30.9k repository views, 15.7k clones">
 </picture>
 </p>
 
@@ -969,18 +969,18 @@ Collected every day across my public repositories: views, clones, release downlo
 
 | Window | Views | Unique | Clones | Unique cloners |
 |---|---:|---:|---:|---:|
-| Last 14 days | 4,425 | 2,146 | 1,851 | 1,139 |
-| Since 2026-05-16 | 30,452 | 14,204 | 15,554 | 7,095 |
+| Last 14 days | 4,597 | 2,244 | 1,965 | 1,231 |
+| Since 2026-05-16 | 30,866 | 14,401 | 15,720 | 7,225 |
 
 | Most viewed, last 14 days | Views | Unique |
 |---|---:|---:|
-| [`yandex-music-downloader`](https://github.com/vladimir120307-droid/yandex-music-downloader) | 4,148 | 2,023 |
-| [`epson-l3250-reset`](https://github.com/vladimir120307-droid/epson-l3250-reset) | 74 | 37 |
-| [`joker`](https://github.com/vladimir120307-droid/joker) | 55 | 13 |
+| [`yandex-music-downloader`](https://github.com/vladimir120307-droid/yandex-music-downloader) | 4,350 | 2,123 |
+| [`epson-l3250-reset`](https://github.com/vladimir120307-droid/epson-l3250-reset) | 57 | 34 |
+| [`joker`](https://github.com/vladimir120307-droid/joker) | 45 | 13 |
 | [`vladimir120307-droid`](https://github.com/vladimir120307-droid/vladimir120307-droid) | 44 | 7 |
 | [`glaz-dyavola`](https://github.com/vladimir120307-droid/glaz-dyavola) | 20 | 2 |
 
-<sub>The same daily job writes this table. Unique visitors are counted per day. Updated 2026-12-27 10:59 UTC.</sub>
+<sub>The same daily job writes this table. Unique visitors are counted per day. Updated 2026-12-28 12:53 UTC.</sub>
 
 </details>
 <!-- STATS:END -->
