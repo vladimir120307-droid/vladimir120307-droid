@@ -42,7 +42,7 @@
 <p>
 <picture>
   <source media="(max-width: 640px)" srcset="img/panels/counters-s.svg">
-  <img src="img/panels/counters.svg" width="100%" align="top" alt="500K+ projects. On GitHub: 47 public repos, about 1.1M lines of code, 27 languages, 104 stars, 9.8k release downloads, 31.2k repository views, 15.8k clones">
+  <img src="img/panels/counters.svg" width="100%" align="top" alt="500K+ projects. On GitHub: 47 public repos, about 1.1M lines of code, 27 languages, 104 stars, 9.9k release downloads, 31.5k repository views, 15.9k clones">
 </picture>
 </p>
 
@@ -969,18 +969,18 @@ Collected every day across my public repositories: views, clones, release downlo
 
 | Window | Views | Unique | Clones | Unique cloners |
 |---|---:|---:|---:|---:|
-| Last 14 days | 4,756 | 2,342 | 1,996 | 1,254 |
-| Since 2026-05-16 | 31,196 | 14,581 | 15,797 | 7,283 |
+| Last 14 days | 4,826 | 2,406 | 2,032 | 1,280 |
+| Since 2026-05-16 | 31,501 | 14,748 | 15,863 | 7,334 |
 
 | Most viewed, last 14 days | Views | Unique |
 |---|---:|---:|
-| [`yandex-music-downloader`](https://github.com/vladimir120307-droid/yandex-music-downloader) | 4,519 | 2,226 |
-| [`epson-l3250-reset`](https://github.com/vladimir120307-droid/epson-l3250-reset) | 54 | 31 |
-| [`vladimir120307-droid`](https://github.com/vladimir120307-droid/vladimir120307-droid) | 43 | 7 |
-| [`joker`](https://github.com/vladimir120307-droid/joker) | 37 | 10 |
+| [`yandex-music-downloader`](https://github.com/vladimir120307-droid/yandex-music-downloader) | 4,631 | 2,301 |
+| [`epson-l3250-reset`](https://github.com/vladimir120307-droid/epson-l3250-reset) | 48 | 26 |
+| [`vladimir120307-droid`](https://github.com/vladimir120307-droid/vladimir120307-droid) | 32 | 6 |
 | [`glaz-dyavola`](https://github.com/vladimir120307-droid/glaz-dyavola) | 20 | 2 |
+| [`mimic`](https://github.com/vladimir120307-droid/mimic) | 19 | 18 |
 
-<sub>The same daily job writes this table. Unique visitors are counted per day. Updated 2026-12-29 12:08 UTC.</sub>
+<sub>The same daily job writes this table. Unique visitors are counted per day. Updated 2026-12-30 11:39 UTC.</sub>
 
 </details>
 <!-- STATS:END -->
